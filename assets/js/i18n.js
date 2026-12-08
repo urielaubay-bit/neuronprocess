@@ -40,7 +40,7 @@
       "font:600 0.8rem/1 'Open Sans',sans-serif;padding:.35rem .7rem;cursor:pointer;" +
       "transition:opacity .15s,background .15s}" +
       ".lang-switch button:hover{opacity:1}" +
-      ".lang-switch button.active{background:#47b2e4;color:#fff;opacity:1}" +
+      ".lang-switch button.active{background:#85CED1;color:#0A1628;opacity:1}" +
       // On mobile the BizLand header assigns order:1 to the logo, so an
       // unordered switcher (order:0) renders BEFORE the logo and overlaps it.
       // Pin it after the logo, next to the hamburger.
