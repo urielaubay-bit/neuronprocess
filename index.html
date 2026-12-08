@@ -49,9 +49,11 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/theme-neural.css?v=2027" rel="stylesheet">
   <style>
     .captcha-container { margin: 20px; display: flex; align-items: center; justify-content: center; }
-    .captcha { font-size: 24px; font-weight: bold; background: #eee; padding: 10px; display: inline-block; letter-spacing: 2px; user-select: none; }
+    .captcha { font-size: 24px; font-weight: bold; background: rgba(14,26,44,.62); padding: 10px; display: inline-block; letter-spacing: 2px; user-select: none; }
 
     /* Hero */
     .hero-badge { display: inline-flex; align-items: center; gap: .4rem; background: rgba(133,206,209,.12); border: 1px solid rgba(133,206,209,.45); color: #85CED1; border-radius: 20px; padding: .3rem .9rem; font-size: .82rem; font-weight: 600; margin-bottom: 1.25rem; width: fit-content; }
@@ -60,19 +62,6 @@
     .stat-pill strong { color: #F08A6C; }
     .typed-cursor { animation: blink .75s step-end infinite; color: #85CED1; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    /* 2027 hero: a generated loop (fal.ai Flux + Kling) behind the headline.
-       The scrim darkens the left half, where the text sits, and leaves the
-       neuron on the right at full strength. */
-    .hero { overflow: hidden; background: #0A1628; }
-    .hero-video, .hero-scrim { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .hero-video { object-fit: cover; object-position: 70% 50%; z-index: 0; }
-    .hero-scrim { z-index: 1; background:
-        linear-gradient(90deg, rgba(10,22,40,.92) 0%, rgba(10,22,40,.75) 38%, rgba(10,22,40,.15) 70%, rgba(10,22,40,0) 100%),
-        linear-gradient(0deg, rgba(10,22,40,.6) 0%, rgba(10,22,40,0) 30%),
-        linear-gradient(180deg, rgba(10,22,40,.7) 0%, rgba(10,22,40,0) 18%); }
-    .hero > .container { position: relative; z-index: 2; }
-    @media (max-width: 991px) { .hero-scrim { background: rgba(10,22,40,.72); } }
-    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero { background: #0A1628 url(assets/media/hero-neuron.jpg) 70% 50%/cover; } }
     .agent-network-wrap { max-width: 430px; margin: 0 auto; }
     .flow-line { animation: flowDash 1.5s linear infinite; }
     @keyframes flowDash { to { stroke-dashoffset: -18; } }
@@ -177,152 +166,40 @@
   <main class="main">
 
     <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
+    <section id="hero" class="hero ns-hero section dark-background">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata"
              poster="assets/media/hero-neuron.jpg" aria-hidden="true">
         <source src="assets/media/hero-neuron.webm" type="video/webm">
         <source src="assets/media/hero-neuron.mp4" type="video/mp4">
       </video>
+      <canvas class="ns-field" id="ns-field" aria-hidden="true"></canvas>
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="container">
-        <div class="row gy-4 align-items-center">
-
-          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="zoom-out">
-            <div class="hero-badge"><i class="bi bi-robot"></i> <span data-i18n="hero_badge">Powered by Agentic AI</span></div>
-            <h1 data-i18n="hero_title">AI Agents That<br>Think, Plan &amp; Execute</h1>
-            <p><span data-i18n="hero_p_pre">We build autonomous AI agents that handle </span><span id="typed-text" style="color:#85CED1;font-weight:600">customer support</span><span class="typed-cursor">|</span><br><span data-i18n="hero_p_post">so your team can focus on what matters most.</span></p>
-            <div class="hero-stats">
-              <span class="stat-pill"><strong>75%</strong> <span data-i18n="hero_stat1">less manual work</span></span>
-              <span class="stat-pill"><strong>24/7</strong> <span data-i18n="hero_stat2">autonomous ops</span></span>
-              <span class="stat-pill"><strong>90%</strong> <span data-i18n="hero_stat3">fewer errors</span></span>
-            </div>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="ai-agentic-solutions.html" class="btn-get-started" data-i18n="hero_btn_explore">Explore AI Agents</a>
-              <a href="#contact" class="btn btn-outline-light px-4" data-i18n="hero_btn_touch">Get in Touch</a>
-            </div>
-          </div>
-
-          <!-- 2027: the video's neuron takes this half. The process loop is
-               hidden, not deleted, to move further down the page. -->
-          <div class="col-lg-6 order-1 order-lg-2 d-none" data-aos="zoom-out" data-aos-delay="200">
-            <div class="agent-network-wrap">
-              <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;" role="img" aria-label="A neural intelligence at the center driving a continuous business process loop">
-                <defs>
-                  <!-- Process-loop circle (clockwise) for flowing tokens -->
-                  <path id="npRing" d="M180,62 A118,118 0 0,1 298,180 A118,118 0 0,1 180,298 A118,118 0 0,1 62,180 A118,118 0 0,1 180,62"/>
-                  <!-- Synapse spokes: process node -> neuron core -->
-                  <path id="sp0" d="M180,62  L180,180"/>
-                  <path id="sp1" d="M292,144 L180,180"/>
-                  <path id="sp2" d="M249,276 L180,180"/>
-                  <path id="sp3" d="M111,276 L180,180"/>
-                  <path id="sp4" d="M68,144  L180,180"/>
-                  <radialGradient id="npCore" cx="50%" cy="45%" r="60%">
-                    <stop offset="0%"  stop-color="#8fd6f5"/>
-                    <stop offset="55%" stop-color="#85CED1"/>
-                    <stop offset="100%" stop-color="#1c5f8c"/>
-                  </radialGradient>
-                  <radialGradient id="npGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%"  stop-color="rgba(133,206,209,.55)"/>
-                    <stop offset="100%" stop-color="rgba(133,206,209,0)"/>
-                  </radialGradient>
-                </defs>
-
-                <!-- Process loop: faint base ring + animated flowing overlay -->
-                <circle cx="180" cy="180" r="118" fill="none" stroke="rgba(133,206,209,.18)" stroke-width="2"/>
-                <circle cx="180" cy="180" r="118" fill="none" stroke="rgba(133,206,209,.7)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 27" class="np-ring-flow"/>
-
-                <!-- Synapse spokes (neuron reaching each process stage) -->
-                <path d="M180,62  L180,180" fill="none" stroke="rgba(133,206,209,.28)" stroke-width="1.5" stroke-dasharray="4 5" class="flow-line"/>
-                <path d="M292,144 L180,180" fill="none" stroke="rgba(133,206,209,.28)" stroke-width="1.5" stroke-dasharray="4 5" class="flow-line" style="animation-delay:-.3s"/>
-                <path d="M249,276 L180,180" fill="none" stroke="rgba(133,206,209,.28)" stroke-width="1.5" stroke-dasharray="4 5" class="flow-line" style="animation-delay:-.6s"/>
-                <path d="M111,276 L180,180" fill="none" stroke="rgba(133,206,209,.28)" stroke-width="1.5" stroke-dasharray="4 5" class="flow-line" style="animation-delay:-.9s"/>
-                <path d="M68,144  L180,180" fill="none" stroke="rgba(133,206,209,.28)" stroke-width="1.5" stroke-dasharray="4 5" class="flow-line" style="animation-delay:-1.2s"/>
-
-                <!-- Signals firing from each stage into the neuron -->
-                <circle r="3.5" fill="#8fd6f5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#sp0"/></animateMotion></circle>
-                <circle r="3.5" fill="#8fd6f5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-.36s"><mpath href="#sp1"/></animateMotion></circle>
-                <circle r="3.5" fill="#8fd6f5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-.72s"><mpath href="#sp2"/></animateMotion></circle>
-                <circle r="3.5" fill="#8fd6f5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-1.08s"><mpath href="#sp3"/></animateMotion></circle>
-                <circle r="3.5" fill="#8fd6f5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-1.44s"><mpath href="#sp4"/></animateMotion></circle>
-
-                <!-- Tokens flowing clockwise around the process loop -->
-                <circle r="4.5" fill="#85CED1"><animateMotion dur="9s" repeatCount="indefinite" begin="0s"><mpath href="#npRing"/></animateMotion></circle>
-                <circle r="4.5" fill="#85CED1"><animateMotion dur="9s" repeatCount="indefinite" begin="-3s"><mpath href="#npRing"/></animateMotion></circle>
-                <circle r="4.5" fill="#85CED1"><animateMotion dur="9s" repeatCount="indefinite" begin="-6s"><mpath href="#npRing"/></animateMotion></circle>
-
-                <!-- Process stages (clockwise) -->
-                <g font-family="Poppins,sans-serif">
-                  <circle cx="180" cy="62"  r="30" fill="rgba(15,36,66,.92)" stroke="#85CED1" stroke-width="1.5"/>
-                  <text x="180" y="60"  text-anchor="middle" fill="#85CED1" font-size="10.5" font-weight="600">Capture</text>
-                  <text x="180" y="73"  text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">Step 1</text>
-
-                  <circle cx="292" cy="144" r="30" fill="rgba(15,36,66,.92)" stroke="#85CED1" stroke-width="1.5"/>
-                  <text x="292" y="142" text-anchor="middle" fill="#85CED1" font-size="10.5" font-weight="600">Analyze</text>
-                  <text x="292" y="155" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">Step 2</text>
-
-                  <circle cx="249" cy="276" r="30" fill="rgba(15,36,66,.92)" stroke="#85CED1" stroke-width="1.5"/>
-                  <text x="249" y="274" text-anchor="middle" fill="#85CED1" font-size="10.5" font-weight="600">Decide</text>
-                  <text x="249" y="287" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">Step 3</text>
-
-                  <circle cx="111" cy="276" r="30" fill="rgba(15,36,66,.92)" stroke="#85CED1" stroke-width="1.5"/>
-                  <text x="111" y="274" text-anchor="middle" fill="#85CED1" font-size="10.5" font-weight="600">Execute</text>
-                  <text x="111" y="287" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">Step 4</text>
-
-                  <circle cx="68"  cy="144" r="30" fill="rgba(15,36,66,.92)" stroke="#85CED1" stroke-width="1.5"/>
-                  <text x="68"  y="142" text-anchor="middle" fill="#85CED1" font-size="10.5" font-weight="600">Learn</text>
-                  <text x="68"  y="155" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">Step 5</text>
-                </g>
-
-                <!-- Neuron core -->
-                <circle cx="180" cy="180" r="58" fill="url(#npGlow)" class="np-core-glow"/>
-
-                <!-- Pulse rings -->
-                <circle cx="180" cy="180" fill="none" stroke="#85CED1" stroke-width="1.5">
-                  <animate attributeName="r" from="40" to="70" dur="2.8s" repeatCount="indefinite"/>
-                  <animate attributeName="opacity" from="0.55" to="0" dur="2.8s" repeatCount="indefinite"/>
-                </circle>
-                <circle cx="180" cy="180" fill="none" stroke="#85CED1" stroke-width="1.5">
-                  <animate attributeName="r" from="40" to="70" dur="2.8s" begin="-1.4s" repeatCount="indefinite"/>
-                  <animate attributeName="opacity" from="0.55" to="0" dur="2.8s" begin="-1.4s" repeatCount="indefinite"/>
-                </circle>
-
-                <!-- Dendrites sprouting from the neuron -->
-                <g fill="none" stroke="#85CED1" stroke-width="1.5" stroke-linecap="round" opacity=".8">
-                  <path d="M205,146 Q214,133 224,124"/>
-                  <path d="M220,193 Q234,197 248,201"/>
-                  <path d="M180,222 Q180,236 180,250"/>
-                  <path d="M140,193 Q126,197 112,201"/>
-                  <path d="M155,146 Q146,133 136,124"/>
-                </g>
-                <circle cx="224" cy="124" r="3" fill="#8fd6f5" class="np-synapse"/>
-                <circle cx="248" cy="201" r="3" fill="#8fd6f5" class="np-synapse" style="animation-delay:-.5s"/>
-                <circle cx="180" cy="250" r="3" fill="#8fd6f5" class="np-synapse" style="animation-delay:-1s"/>
-                <circle cx="112" cy="201" r="3" fill="#8fd6f5" class="np-synapse" style="animation-delay:-1.5s"/>
-                <circle cx="136" cy="124" r="3" fill="#8fd6f5" class="np-synapse" style="animation-delay:-2s"/>
-
-                <!-- Nucleus -->
-                <circle cx="180" cy="180" r="40" fill="rgba(133,206,209,.15)" stroke="#85CED1" stroke-width="2"/>
-                <circle cx="180" cy="180" r="31" fill="url(#npCore)"/>
-                <!-- Inner synaptic circuit -->
-                <g stroke="rgba(255,255,255,.55)" stroke-width="1.1" fill="none" stroke-linecap="round">
-                  <path d="M180,180 L167,168"/><path d="M180,180 L194,167"/><path d="M180,180 L196,183"/>
-                </g>
-                <circle cx="167" cy="168" r="1.8" fill="#fff"/>
-                <circle cx="194" cy="167" r="1.8" fill="#fff"/>
-                <circle cx="196" cy="183" r="1.8" fill="#fff"/>
-                <text x="180" y="182" text-anchor="middle" fill="#fff" font-size="13" font-family="Poppins,sans-serif" font-weight="700">AI</text>
-                <text x="180" y="196" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="8.5" font-family="Poppins,sans-serif" font-weight="500">Neuron</text>
-              </svg>
-            </div>
-          </div>
-
-        </div>
+      <div class="ns-hud" aria-hidden="true">
+        <span class="ns-corner tl"></span><span class="ns-corner tr"></span>
+        <span class="ns-corner bl"></span><span class="ns-corner br"></span>
+        <span class="ns-coord tl">20&deg;35&prime; N &middot; 100&deg;23&prime; W &middot; QRO</span>
+        <span class="ns-coord tr">NP&middot;OS / 2027.1</span>
+        <span class="ns-coord bl"><span class="ns-dot"></span> <span data-i18n="hero_status">AGENTS ONLINE &middot; 24/7</span></span>
+        <span class="ns-coord br"><span data-i18n="hero_scroll">SCROLL</span> <span class="ns-scroll-line"></span></span>
       </div>
 
+      <div class="container ns-hero-inner">
+        <div class="ns-kicker" data-aos="fade-up"><span class="ns-dot"></span><span data-i18n="hero_badge">Powered by Agentic AI</span></div>
+        <h1 class="ns-title" data-aos="fade-up" data-aos-delay="80" data-i18n="hero_title">AI Agents That<br>Think, Plan &amp; Execute</h1>
+        <p class="ns-lead" data-aos="fade-up" data-aos-delay="160"><span data-i18n="hero_p_pre">We build autonomous AI agents that handle </span><span id="typed-text" class="ns-typed">customer support</span><span class="typed-cursor"></span><br><span data-i18n="hero_p_post">so your team can focus on what matters most.</span></p>
+        <div class="ns-actions" data-aos="fade-up" data-aos-delay="240">
+          <a href="ai-agentic-solutions.html" class="btn-get-started" data-i18n="hero_btn_explore">Explore AI Agents</a>
+          <a href="#contact" class="btn btn-outline-light" data-i18n="hero_btn_touch">Get in Touch</a>
+        </div>
+        <div class="ns-readouts" data-aos="fade-up" data-aos-delay="320">
+          <div class="ns-readout"><b data-count="75" data-suffix="%">75%</b><span data-i18n="hero_stat1">less manual work</span></div>
+          <div class="ns-readout"><b data-count="24" data-suffix="/7">24/7</b><span data-i18n="hero_stat2">autonomous ops</span></div>
+          <div class="ns-readout"><b data-count="90" data-suffix="%">90%</b><span data-i18n="hero_stat3">fewer errors</span></div>
+        </div>
+      </div>
     </section><!-- /Hero Section -->
 
-    <!-- Clients Section -->
     <section id="clients" class="clients section light-background">
 
       <div class="container" data-aos="zoom-in">
@@ -366,14 +243,14 @@
             }
           </script>
           <div class="swiper-wrapper align-items-center">
-            <div class="swiper-slide"><img src="assets/img/clients/client-1.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-2.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-3.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-4.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-5.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-6.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-7.png" class="img-fluid" alt=""></div>
-            <div class="swiper-slide"><img src="assets/img/clients/client-8.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-1.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-2.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-3.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-4.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-5.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-6.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-7.png" class="img-fluid" alt=""></div>
+            <div class="swiper-slide"><img src="assets/img/mono/client-8.png" class="img-fluid" alt=""></div>
           </div>
         </div>
 
@@ -809,14 +686,14 @@
         }
       </script>
       <div class="swiper-wrapper align-items-center">
-        <div class="swiper-slide"><img src="assets/img/partners/partner-1.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-2.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-3.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-4.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-5.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-6.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/partner-7.png" class="img-fluid" alt=""></div>
-        <div class="swiper-slide"><img src="assets/img/partners/n8n.png" class="img-fluid" alt="n8n" style="max-height: 52px; width: auto;"></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-1.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-2.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-3.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-4.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-5.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-6.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/partner-7.png" class="img-fluid" alt=""></div>
+        <div class="swiper-slide"><img src="assets/img/mono/n8n.png" class="img-fluid" alt="n8n" style="max-height: 52px; width: auto;"></div>
         <div class="swiper-slide"><img src="assets/img/partners/operaton.svg" class="img-fluid" alt="Operaton" style="max-height: 52px; width: auto;"></div>
       </div>
     </div>
@@ -963,15 +840,15 @@
     <div class="container copyright text-center mt-4">
       <div class="footer-partners mb-3 d-flex flex-wrap justify-content-center align-items-center gap-3">
         <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener" aria-label="Member of the NVIDIA Inception Program">
-          <img src="assets/img/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://canonical.com/" target="_blank" rel="noopener" aria-label="Canonical Partner">
-          <img src="assets/img/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://www.anthropic.com/" target="_blank" rel="noopener" aria-label="Anthropic Partner"
-           style="display:inline-flex;align-items:center;gap:10px;height:80px;background:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;">
-          <img src="assets/img/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
-          <span style="font-size:.95rem;font-weight:600;color:#1a1a1a;letter-spacing:-0.01em;">Anthropic Partner</span>
+           style="display:inline-flex;align-items:center;gap:10px;height:80px;padding:14px 22px;text-decoration:none;">
+          <img src="assets/img/mono/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
+          <span style="font-size:.95rem;font-weight:600;color:#E6EEF5;letter-spacing:-0.01em;">Anthropic Partner</span>
         </a>
       </div>
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Neuron Process</strong> <span data-i18n="footer_rights">All Rights Reserved</span></p>
@@ -1002,6 +879,7 @@
   <!-- i18n (EN/ES) -->
   <script src="assets/js/translations.js?v=20260921"></script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/neural-field.js?v=2027" defer></script>
 
   <script>
     // Lang-aware hero typing animation. Reads the word list from the active

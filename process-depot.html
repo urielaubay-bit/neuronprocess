@@ -63,6 +63,8 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/theme-neural.css?v=2027" rel="stylesheet">
 
   <style>
     .page-title {
@@ -89,7 +91,7 @@
 
     /* Feature cards */
     .stack-card {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border-radius: 12px;
       padding: 1.5rem;
       border: 1px solid #e0e9f5;
@@ -105,13 +107,13 @@
       margin-bottom: 1rem;
     }
     .stack-icon i { font-size: 1.4rem; color: #fff; }
-    .stack-card h5 { color: #1B3358; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
-    .stack-card p { font-size: 0.9rem; color: #666; margin-bottom: 0; }
+    .stack-card h5 { color: #FFFFFF; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+    .stack-card p { font-size: 0.9rem; color: #9DB0C4; margin-bottom: 0; }
     .stack-card .tag {
       display: inline-block; margin-top: 0.75rem;
       font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
-      text-transform: uppercase; color: #1a6fa0;
-      background: #eaf4fb; border-radius: 12px; padding: 0.15rem 0.6rem;
+      text-transform: uppercase; color: #85CED1;
+      background: rgba(14,26,44,.62); border-radius: 12px; padding: 0.15rem 0.6rem;
     }
 
     /* How it works steps */
@@ -121,27 +123,27 @@
 
     /* Highlight (digital twin) */
     .twin-box {
-      background: linear-gradient(135deg, #eef4fb 0%, #f0f8ff 100%);
+      background: linear-gradient(135deg, rgba(14,26,44,.62) 0%, rgba(14,26,44,.62) 100%);
       border: 2px solid #19727A;
       border-radius: 16px;
       padding: 2rem;
     }
-    .twin-box h4 { color: #1a6fa0; font-weight: 700; }
+    .twin-box h4 { color: #85CED1; font-weight: 700; }
     .twin-metric { text-align: center; padding: 0.75rem 0.5rem; }
-    .twin-metric .n { display: block; font-size: 1.5rem; font-weight: 800; color: #1B3358; }
-    .twin-metric .l { font-size: 0.82rem; color: #4a5568; }
+    .twin-metric .n { display: block; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; }
+    .twin-metric .l { font-size: 0.82rem; color: #9DB0C4; }
 
     /* Audience chips */
     .aud-card {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border-radius: 12px;
       padding: 1.5rem;
       border: 1px solid #e0e9f5;
       border-left: 4px solid #19727A;
       height: 100%;
     }
-    .aud-card h5 { color: #1B3358; font-weight: 700; font-size: 0.97rem; margin-bottom: 0.35rem; }
-    .aud-card p { font-size: 0.88rem; color: #555; margin-bottom: 0; }
+    .aud-card h5 { color: #FFFFFF; font-weight: 700; font-size: 0.97rem; margin-bottom: 0.35rem; }
+    .aud-card p { font-size: 0.88rem; color: #9DB0C4; margin-bottom: 0; }
 
     /* WhatsApp CTA button, matching the other service pages */
     .btn-whatsapp {
@@ -214,7 +216,7 @@
 
           <div class="col-lg-6" data-aos="fade-right">
             <span class="specialist-badge"><i class="bi bi-box-seam me-1"></i> <span data-i18n="pd_badge">Model · Simulate · Deploy · Share</span></span>
-            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="pd_h2">A described process, turned into a running, simulated, shareable product.</h2>
+            <h2 style="font-weight: 700; color: #FFFFFF;" data-i18n="pd_h2">A described process, turned into a running, simulated, shareable product.</h2>
             <p class="mt-3" data-i18n="pd_p1">
               Process Depot takes a workflow you describe in plain language and turns it into a validated BPMN model you can simulate, run on an open engine, and deploy anywhere. When you are ready for production, you buy a managed setup.
             </p>
@@ -330,7 +332,7 @@
           <div class="col-lg-6" data-aos="fade-right">
             <div class="twin-box">
               <h4><i class="bi bi-graph-up-arrow me-2"></i><span data-i18n="pd_twin_h">Simulate before you deploy</span></h4>
-              <p class="mt-2" style="color:#4a5568;" data-i18n="pd_twin_p">A digital twin of your process runs thousands of instances under different loads and resource levels, so you see the outcome before you spend a single engineering hour.</p>
+              <p class="mt-2" style="color:#9DB0C4;" data-i18n="pd_twin_p">A digital twin of your process runs thousands of instances under different loads and resource levels, so you see the outcome before you spend a single engineering hour.</p>
               <div class="row mt-3">
                 <div class="col-4 twin-metric"><span class="n" data-i18n="pd_m1_n">Cycle time</span><span class="l" data-i18n="pd_m1_l">predicted, not guessed</span></div>
                 <div class="col-4 twin-metric"><span class="n" data-i18n="pd_m2_n">Cost</span><span class="l" data-i18n="pd_m2_l">per instance and per month</span></div>
@@ -339,7 +341,7 @@
             </div>
           </div>
           <div class="col-lg-6" data-aos="fade-left">
-            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="pd_twin2_h">Know the ROI before you build it</h2>
+            <h2 style="font-weight: 700; color: #FFFFFF;" data-i18n="pd_twin2_h">Know the ROI before you build it</h2>
             <p class="mt-3" data-i18n="pd_twin2_p1">Most automation projects commit budget on a hunch. Process Depot flips that order: you model the process, simulate it as a digital twin, and read the numbers first. Only the processes that pay off get built and deployed.</p>
             <p data-i18n="pd_twin2_p2">Because the model is standard BPMN on a deterministic engine, the same process you simulated is the one that runs in production. What you tested is what you ship.</p>
           </div>
@@ -455,15 +457,15 @@
     <div class="container copyright text-center mt-4">
       <div class="footer-partners mb-3 d-flex flex-wrap justify-content-center align-items-center gap-3">
         <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener" aria-label="Member of the NVIDIA Inception Program">
-          <img src="assets/img/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://canonical.com/" target="_blank" rel="noopener" aria-label="Canonical Partner">
-          <img src="assets/img/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://www.anthropic.com/" target="_blank" rel="noopener" aria-label="Anthropic Partner"
-           style="display:inline-flex;align-items:center;gap:10px;height:80px;background:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;">
-          <img src="assets/img/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
-          <span style="font-size:.95rem;font-weight:600;color:#1a1a1a;letter-spacing:-0.01em;">Anthropic Partner</span>
+           style="display:inline-flex;align-items:center;gap:10px;height:80px;padding:14px 22px;text-decoration:none;">
+          <img src="assets/img/mono/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
+          <span style="font-size:.95rem;font-weight:600;color:#E6EEF5;letter-spacing:-0.01em;">Anthropic Partner</span>
         </a>
       </div>
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Neuron Process</strong> <span data-i18n="footer_rights">All Rights Reserved</span></p>
