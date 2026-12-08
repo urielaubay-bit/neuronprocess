@@ -50,7 +50,7 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="assets/css/theme-neural.css?v=2027" rel="stylesheet">
+  <link href="assets/css/theme-neural.css?v=2027c" rel="stylesheet">
   <style>
     .captcha-container { margin: 20px; display: flex; align-items: center; justify-content: center; }
     .captcha { font-size: 24px; font-weight: bold; background: rgba(14,26,44,.62); padding: 10px; display: inline-block; letter-spacing: 2px; user-select: none; }
@@ -301,10 +301,13 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <p data-i18n="about_p3">Our commitment is to deliver measurable, lasting value, not just working software. We measure what matters before we start and track it after we ship, so the ROI is visible and auditable from day one.</p>
-            <video class="img-fluid animated" autoplay loop muted playsinline>
-              <source src="assets/img/inception-hero.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
+            <div class="ns-media">
+              <video class="ns-clip" muted loop playsinline preload="none" poster="assets/media/sec-agents.jpg" aria-hidden="true">
+                <source src="assets/media/sec-agents.webm" type="video/webm">
+                <source src="assets/media/sec-agents.mp4" type="video/mp4">
+              </video>
+              <span class="ns-media-tag"><span class="ns-dot"></span>agent orchestration</span>
+            </div>
           </div>
 
         </div>
@@ -360,7 +363,12 @@
           </div>
 
           <div class="col-lg-5 order-1 order-lg-2 why-us-img">
-            <img src="assets/img/why-us.png" class="img-fluid" alt="NeuronProcess business process improvement methodology" data-aos="zoom-in" data-aos-delay="100">
+            <div class="ns-media" data-aos="zoom-in" data-aos-delay="100">
+              <video class="ns-clip" muted loop playsinline preload="none" poster="assets/media/sec-flow.jpg" aria-hidden="true">
+                <source src="assets/media/sec-flow.mp4" type="video/mp4">
+              </video>
+              <span class="ns-media-tag"><span class="ns-dot"></span>measure &middot; improve</span>
+            </div>
           </div>
         </div>
 
@@ -376,7 +384,7 @@
         <div class="row">
 
           <div class="col-lg-6 d-flex align-items-center">
-            <img src="assets/img/skills.png" class="img-fluid" alt="NeuronProcess automation and AI skills">
+            <div class="np-dash" id="np-dash" role="img" aria-label="Simulated operations dashboard: agent tasks per minute, SLA, latency and workload by stack"></div>
           </div>
 
           <div class="col-lg-6 pt-4 pt-lg-0 content">
@@ -517,7 +525,10 @@
     <!-- Call To Action Section -->
     <section id="call-to-action" class="call-to-action section dark-background">
 
-      <img src="assets/img/cta-bg.jpg" alt="">
+      <video class="cta-video ns-clip" muted loop playsinline preload="none" poster="assets/media/sec-aurora.jpg" aria-hidden="true">
+        <source src="assets/media/sec-aurora.webm" type="video/webm">
+        <source src="assets/media/sec-aurora.mp4" type="video/mp4">
+      </video>
 
       <div class="container">
 
@@ -892,7 +903,8 @@
   <!-- i18n (EN/ES) -->
   <script src="assets/js/translations.js?v=20260921"></script>
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/neural-field.js?v=2027" defer></script>
+  <script src="assets/js/neural-field.js?v=2027b" defer></script>
+  <script src="assets/js/ops-dashboard.js?v=2027c" defer></script>
 
   <script>
     // Lang-aware hero typing animation. Reads the word list from the active

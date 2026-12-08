@@ -93,3 +93,19 @@
   }
   resize(); requestAnimationFrame(frame);
 })();
+
+/* Section clips: nothing downloads until a clip is near the viewport, and each
+   pauses when it leaves. Under reduced motion only the poster shows. */
+(function () {
+  var clips = document.querySelectorAll("video.ns-clip");
+  if (!clips.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: "200px 0px" });
+  clips.forEach(function (v) { io.observe(v); });
+})();
