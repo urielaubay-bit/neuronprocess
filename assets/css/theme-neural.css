@@ -24,7 +24,7 @@
   --ns-aqua-bright: #A8F0F2;
   --ns-coral: #F08A6C;
   --ns-violet: #A79BFA;
-  --ns-grad: linear-gradient(100deg, #E6FDFD 0%, #A8F0F2 30%, #85CED1 55%, #A79BFA 100%);
+  --ns-grad: linear-gradient(100deg, #E6FDFD 0%, #A8F0F2 30%, #85CED1 55%, #C98BBE 100%);
   --ns-glow: 0 0 0 1px rgba(133, 206, 209, .35), 0 0 28px rgba(133, 206, 209, .28);
 
   --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -62,7 +62,7 @@
 body {
   background:
     radial-gradient(1100px 620px at 85% -8%, rgba(133, 206, 209, .11), transparent 60%),
-    radial-gradient(900px 520px at -12% 38%, rgba(167, 155, 250, .07), transparent 60%),
+    radial-gradient(900px 520px at -12% 38%, rgba(148, 78, 135, .10), transparent 60%),
     radial-gradient(900px 520px at 110% 85%, rgba(133, 206, 209, .06), transparent 60%),
     var(--ns-void);
   color: var(--ns-text);
@@ -221,7 +221,7 @@ a:hover { color: var(--ns-aqua-bright); }
 .why-us .faq-container .faq-content p { color: var(--ns-muted); }
 .skills .progress .skill { font-family: var(--mono-font); letter-spacing: .08em; color: var(--ns-text); }
 .skills .progress-bar-wrap { background: rgba(133, 206, 209, .12); height: 4px; }
-.skills .progress-bar { background: linear-gradient(90deg, #85CED1, #A79BFA); box-shadow: 0 0 14px rgba(133, 206, 209, .6); height: 4px; }
+.skills .progress-bar { background: linear-gradient(90deg, #85CED1, #C98BBE); box-shadow: 0 0 14px rgba(133, 206, 209, .6); height: 4px; }
 
 /* ---------- Logo rails: one monochrome set ----------
    assets/img/mono/ holds white silhouettes cut from each original logo, so
@@ -324,3 +324,51 @@ table, .table { color: var(--ns-text); --bs-table-bg: transparent; --bs-table-co
 /* WhatsApp green with white text is 2:1; dark text on the same green is 9:1. */
 [style*="#25D366"], [style*="#25d366"], .btn-whatsapp, .whatsapp-float { color: var(--ns-void) !important; }
 [style*="#25D366"] *, [style*="#25d366"] * { color: var(--ns-void) !important; }
+
+/* ==========================================================================
+   Section media: clips framed as HUD screens, and the live ops board.
+   Striking Purple (Pantone 18-3025, ~#944E87) is used for glows and fills
+   only; its tint #C98BBE carries lines and labels.
+   ========================================================================== */
+:root { --ns-purple: #944E87; --ns-orchid: #C98BBE; }
+.ns-media { position: relative; border: 1px solid var(--ns-line); border-radius: 4px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(148,78,135,.25), 0 30px 80px -30px rgba(148,78,135,.45); background: var(--ns-void); }
+.ns-media video, .ns-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.ns-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 70%, rgba(4,7,13,.55)), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+.ns-media-tag { position: absolute; left: 14px; bottom: 12px; z-index: 2; font-family: var(--mono-font); font-size: 11px;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--ns-aqua); display: flex; align-items: center; gap: 8px; }
+
+.call-to-action .cta-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.call-to-action:before { z-index: 1; background: linear-gradient(100deg, rgba(4,7,13,.9) 0%, rgba(4,7,13,.6) 55%, rgba(4,7,13,.35)) !important; }
+
+.np-dash { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; padding: 12px;
+  background: linear-gradient(180deg, rgba(14,26,44,.7), rgba(8,14,26,.8)); border: 1px solid var(--ns-line); border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(148,78,135,.22), 0 30px 80px -30px rgba(148,78,135,.5); font-family: var(--mono-font); }
+.np-dash-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .16em; color: var(--ns-muted); text-transform: uppercase; padding: 2px 4px 6px; border-bottom: 1px solid var(--ns-line); }
+.np-dash-head b { color: #fff; font-weight: 600; }
+.np-dash-head i { font-style: normal; color: var(--ns-orchid); border: 1px solid rgba(201,139,190,.5); padding: 1px 6px; border-radius: 2px; }
+.np-dash-head time { margin-left: auto; color: var(--ns-aqua); }
+.np-panel { background: rgba(4,7,13,.55); border: 1px solid rgba(133,206,209,.1); border-radius: 3px; padding: 8px 10px; min-width: 0; }
+.np-panel-h { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ns-muted); margin-bottom: 6px; }
+.np-panel-h em { font-style: normal; color: #7F93A8; }
+.np-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.np-ts { grid-column: span 3; } .np-ts svg { height: 140px; }
+.np-gauge { grid-column: span 1; } .np-gauge svg { height: 120px; }
+.np-stat { grid-column: span 1; } .np-stat svg { height: 40px; }
+.np-val { font-family: var(--heading-font); font-size: 30px; line-height: 1; margin: 2px 0 8px; }
+.np-bars { grid-column: span 2; display: flex; flex-direction: column; gap: 7px; }
+.np-bar { display: grid; grid-template-columns: 54px 1fr 26px; align-items: center; gap: 8px; font-size: 10.5px; color: var(--ns-muted); text-transform: uppercase; letter-spacing: .08em; }
+.np-bar div { height: 6px; background: rgba(133,206,209,.08); border-radius: 1px; overflow: hidden; }
+.np-bar i { display: block; height: 100%; transition: width 1s ease; }
+.np-bar b { color: var(--ns-text); font-weight: 500; text-align: right; }
+.np-heat { grid-column: span 4; } .np-heat svg { height: 70px; }
+.np-grid { stroke: rgba(133,206,209,.08); stroke-width: 1; }
+.np-big { fill: #fff; font-family: var(--heading-font); font-size: 28px; }
+.np-panel path, .np-panel rect { transition: d 1s linear, fill 1s linear; }
+@media (max-width: 575px) {
+  .np-dash { grid-template-columns: repeat(2, 1fr); }
+  .np-ts, .np-bars, .np-heat { grid-column: span 2; } .np-gauge { grid-column: span 2; }
+}
+/* why-us sits in a container-fluid: keep the clip off the viewport edge. */
+.why-us .why-us-img .ns-media { width: 100%; margin-right: clamp(12px, 5vw, 80px); }
