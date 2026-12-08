@@ -93,14 +93,37 @@ a:hover { color: var(--ns-aqua-bright); }
 
 /* ---------- Header: a glass bar ---------- */
 .header, .index-page .header, .index-page.scrolled .header {
-  --background-color: rgba(4, 7, 13, .55);
-  background-color: rgba(4, 7, 13, .55) !important;
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  --background-color: rgba(4, 7, 13, .88);
+  background-color: rgba(4, 7, 13, .88) !important;
   border-bottom: 1px solid var(--ns-line);
 }
+/* Blur only at desktop widths. backdrop-filter on .header makes it the
+   containing block for position:fixed children, and below 1200px the mobile
+   menu is exactly such a child: it got squeezed into the 66px header bar.
+   On small screens the header is near-opaque instead. */
+@media (min-width: 1200px) {
+  .header { backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+}
+
+/* The wordmark keeps the brand's Ubuntu face, whatever the headings use. */
+.header .logo h1.sitename, .header .logo .sitename, .footer .sitename {
+  font-family: "Ubuntu", var(--heading-font) !important;
+  letter-spacing: .02em;
+}
+
+/* Mobile menu: a dark glass sheet over a dimmed page. */
+@media (max-width: 1199px) {
+  .mobile-nav-active .navmenu { background: rgba(4, 7, 13, .78) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .mobile-nav-active .navmenu > ul {
+    background: #070D18 !important; border: 1px solid var(--ns-line-strong); border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(148,78,135,.25), 0 30px 80px -20px rgba(0,0,0,.9);
+  }
+  .navmenu ul a, .navmenu ul a:focus { color: var(--ns-text) !important; font-family: var(--nav-font); padding: 12px 20px; }
+  .navmenu ul a:hover, .navmenu ul .active, .navmenu ul .active:focus { color: var(--ns-aqua) !important; }
+  .mobile-nav-toggle { color: var(--ns-text) !important; }
+}
 .index-page .header { background-color: rgba(4, 7, 13, .15) !important; border-bottom-color: transparent; }
-.index-page.scrolled .header { background-color: rgba(4, 7, 13, .72) !important; border-bottom-color: var(--ns-line); }
+.index-page.scrolled .header { background-color: rgba(4, 7, 13, .92) !important; border-bottom-color: var(--ns-line); }
 .navmenu a, .navmenu a:focus { font-family: var(--nav-font); letter-spacing: .02em; }
 .navmenu ul { gap: 2px; }
 .header .btn-getstarted, .header .btn-getstarted:focus {
@@ -372,3 +395,5 @@ table, .table { color: var(--ns-text); --bs-table-bg: transparent; --bs-table-co
 }
 /* why-us sits in a container-fluid: keep the clip off the viewport edge. */
 .why-us .why-us-img .ns-media { width: 100%; margin-right: clamp(12px, 5vw, 80px); }
+.mobile-nav-active .scroll-top { display: none !important; }
+/* Opaque enough to read over page text even where blur is not painted. */
