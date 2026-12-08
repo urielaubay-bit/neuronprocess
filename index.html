@@ -184,18 +184,6 @@
         <source src="assets/media/hero-neuron.mp4" type="video/mp4">
       </video>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <script>
-        // PREVIEW ONLY: ?hero=planet swaps the clip so both can be compared.
-        // Remove once one is chosen.
-        (function () {
-          var v = new URLSearchParams(location.search).get("hero");
-          if (v !== "planet") return;
-          var el = document.currentScript.parentNode.querySelector(".hero-video");
-          el.poster = "assets/media/hero-planet.jpg";
-          el.querySelectorAll("source").forEach(function (s) { s.src = s.src.replace("hero-neuron", "hero-planet"); });
-          el.load();
-        })();
-      </script>
 
       <div class="container">
         <div class="row gy-4 align-items-center">

@@ -68,18 +68,18 @@
   <style>
     .page-title {
       padding: 60px 0 30px;
-      background: linear-gradient(135deg, #37517e 0%, #2c3e6b 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #2c3e6b 100%);
       color: #fff;
     }
     .page-title h1 { color: #fff; }
     .page-title .breadcrumbs ol { background: transparent; padding: 0; }
-    .page-title .breadcrumbs a { color: #47b2e4; }
+    .page-title .breadcrumbs a { color: var(--accent-color); }
     .page-title .breadcrumbs .current { color: rgba(255,255,255,0.7); }
     .page-title .breadcrumbs li + li::before { content: "/"; padding: 0 0.5rem; color: rgba(255,255,255,0.4); }
 
     .specialist-badge {
       display: inline-block;
-      background: #47b2e4;
+      background: #19727A;
       color: #fff;
       padding: 0.3rem 1rem;
       border-radius: 20px;
@@ -119,7 +119,7 @@
     .maturity-card h5 {
       font-weight: 700;
       margin-bottom: 0.4rem;
-      color: #37517e;
+      color: #1B3358;
     }
     .maturity-card .level-subtitle {
       font-size: 0.82rem;
@@ -127,38 +127,38 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 0.75rem;
-      color: #888;
+      color: #5B6472;
     }
     /* Color scale: cold → warm → brand blue */
     .level-1 { border-left-color: #adb5bd; }
-    .level-1 .level-badge { background: #adb5bd; color: #fff; }
+    .level-1 .level-badge { background: #6C757D; color: #fff; }
 
-    .level-2 { border-left-color: #6ea8d8; }
-    .level-2 .level-badge { background: #6ea8d8; color: #fff; }
+    .level-2 { border-left-color: #19727A; }
+    .level-2 .level-badge { background: #19727A; color: #fff; }
 
-    .level-3 { border-left-color: #3a9bd5; }
-    .level-3 .level-badge { background: #3a9bd5; color: #fff; }
+    .level-3 { border-left-color: #176C73; }
+    .level-3 .level-badge { background: #176C73; color: #fff; }
 
     .level-4 { border-left-color: #2175b0; }
     .level-4 .level-badge { background: #2175b0; color: #fff; }
 
-    .level-5 { border-left-color: #37517e; }
-    .level-5 .level-badge { background: #37517e; color: #fff; }
+    .level-5 { border-left-color: #1B3358; }
+    .level-5 .level-badge { background: #1B3358; color: #fff; }
 
     /* Agentic level, gold / accent treatment */
     .level-agentic {
-      border-left-color: #47b2e4;
+      border-left-color: #19727A;
       background: linear-gradient(135deg, #eaf6fd 0%, #fff 100%);
     }
     .level-agentic .level-badge {
-      background: #47b2e4;
+      background: #19727A;
       color: #fff;
     }
-    .level-agentic h5 { color: #1a7ab5; }
-    .level-agentic .level-subtitle { color: #47b2e4; }
+    .level-agentic h5 { color: #145A63; }
+    .level-agentic .level-subtitle { color: var(--accent-color); }
     .agentic-tag {
       display: inline-block;
-      background: #47b2e4;
+      background: #19727A;
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -182,7 +182,7 @@
 
     /* WhatsApp CTA box */
     .wa-cta-box {
-      background: linear-gradient(135deg, #37517e 0%, #47b2e4 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #19727A 100%);
       border-radius: 14px;
       padding: 3rem 2rem;
       text-align: center;
@@ -221,12 +221,12 @@
     }
     .includes-card .icon {
       font-size: 2rem;
-      color: #47b2e4;
+      color: var(--accent-color);
       margin-bottom: 0.75rem;
     }
     .includes-card h6 {
       font-weight: 700;
-      color: #37517e;
+      color: #1B3358;
       margin-bottom: 0.4rem;
     }
   </style>
@@ -283,7 +283,7 @@
 
           <div class="col-lg-6" data-aos="fade-right">
             <span class="specialist-badge"><i class="bi bi-patch-check me-1"></i> <span data-i18n="mat_badge">Free Assessment Available</span></span>
-            <h2 style="font-weight: 700; color: #37517e;" data-i18n="mat_h2">Know Exactly Where You Stand, and Where to Go Next</h2>
+            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="mat_h2">Know Exactly Where You Stand, and Where to Go Next</h2>
             <p class="mt-3" data-i18n="mat_p1">
               Before you can improve a process, you need to understand it. Our <strong>Process Maturity Assessment</strong> gives you a clear, honest picture of where your organization operates today, and a roadmap to reach the next level.
             </p>
@@ -302,7 +302,7 @@
           </div>
 
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-            <div style="background: linear-gradient(135deg, #37517e, #47b2e4); border-radius: 12px; padding: 2.5rem; color: #fff;">
+            <div style="background: linear-gradient(135deg, #1B3358, #19727A); border-radius: 12px; padding: 2.5rem; color: #fff;">
               <i class="bi bi-speedometer2" style="font-size: 3rem; opacity: 0.9;"></i>
               <h4 class="mt-3 mb-3" style="font-weight: 700; color: #fff;" data-i18n="mat_why_title">Why Maturity Matters</h4>
               <p style="opacity: 0.9;" data-i18n="mat_why_p">Organizations that understand their process maturity level make better investment decisions, they avoid over-automating immature processes and under-investing in processes that are ready to leap forward.</p>
@@ -401,7 +401,7 @@
               <div class="level-subtitle"><span data-i18n="mat_l6_sub">Agentic</span> <span class="agentic-tag" data-i18n="mat_new">New</span></div>
               <h5 data-i18n="mat_l6_name">AI-Driven &amp; Autonomous</h5>
               <p data-i18n="mat_l6_p">AI agents perceive process state in real time, make decisions, execute actions, and self-optimize, while humans focus on strategy, exceptions, and oversight.</p>
-              <p class="mb-0"><small style="color: #1a7ab5;" data-i18n="mat_l6_signs"><strong>Signs:</strong> Autonomous end-to-end workflows, AI orchestrating multi-step tasks, measurable human time recaptured.</small></p>
+              <p class="mb-0"><small style="color: #145A63;" data-i18n="mat_l6_signs"><strong>Signs:</strong> Autonomous end-to-end workflows, AI orchestrating multi-step tasks, measurable human time recaptured.</small></p>
             </div>
           </div>
 
@@ -411,18 +411,18 @@
         <div class="row mt-5" data-aos="fade-up" data-aos-delay="100">
           <div class="col-12">
             <div style="background: #fff; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.07);">
-              <p class="text-center mb-3" style="font-weight: 600; color: #37517e;" data-i18n="mat_bar_q">Where does your organization sit today?</p>
+              <p class="text-center mb-3" style="font-weight: 600; color: #1B3358;" data-i18n="mat_bar_q">Where does your organization sit today?</p>
               <div class="d-flex align-items-center gap-1 flex-wrap justify-content-center">
                 <div style="text-align:center; flex: 1; min-width: 70px;">
                   <div style="height: 12px; background: #adb5bd; border-radius: 6px 0 0 6px;"></div>
                   <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" data-i18n="mat_bar_1">Ad-Hoc</small>
                 </div>
                 <div style="text-align:center; flex: 1; min-width: 70px;">
-                  <div style="height: 12px; background: #6ea8d8;"></div>
+                  <div style="height: 12px; background: #19727A;"></div>
                   <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" data-i18n="mat_bar_2">Repeatable</small>
                 </div>
                 <div style="text-align:center; flex: 1; min-width: 70px;">
-                  <div style="height: 12px; background: #3a9bd5;"></div>
+                  <div style="height: 12px; background: #176C73;"></div>
                   <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" data-i18n="mat_bar_3">Standardized</small>
                 </div>
                 <div style="text-align:center; flex: 1; min-width: 70px;">
@@ -430,12 +430,12 @@
                   <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" data-i18n="mat_bar_4">Measured</small>
                 </div>
                 <div style="text-align:center; flex: 1; min-width: 70px;">
-                  <div style="height: 12px; background: #37517e;"></div>
+                  <div style="height: 12px; background: #1B3358;"></div>
                   <small class="text-muted d-block mt-1" style="font-size: 0.72rem;" data-i18n="mat_bar_5">Optimizing</small>
                 </div>
                 <div style="text-align:center; flex: 1; min-width: 70px;">
-                  <div style="height: 12px; background: #47b2e4; border-radius: 0 6px 6px 0;"></div>
-                  <small style="color:#47b2e4; font-size: 0.72rem; font-weight: 700;" class="d-block mt-1" data-i18n="mat_bar_6">Agentic</small>
+                  <div style="height: 12px; background: #19727A; border-radius: 0 6px 6px 0;"></div>
+                  <small style="color: var(--accent-color); font-size: 0.72rem; font-weight: 700;" class="d-block mt-1" data-i18n="mat_bar_6">Agentic</small>
                 </div>
               </div>
             </div>

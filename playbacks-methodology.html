@@ -68,18 +68,18 @@
   <style>
     .page-title {
       padding: 60px 0 30px;
-      background: linear-gradient(135deg, #37517e 0%, #2c3e6b 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #2c3e6b 100%);
       color: #fff;
     }
     .page-title h1 { color: #fff; }
     .page-title .breadcrumbs ol { background: transparent; padding: 0; }
-    .page-title .breadcrumbs a { color: #47b2e4; }
+    .page-title .breadcrumbs a { color: var(--accent-color); }
     .page-title .breadcrumbs .current { color: rgba(255,255,255,0.7); }
     .page-title .breadcrumbs li + li::before { content: "/"; padding: 0 0.5rem; color: rgba(255,255,255,0.4); }
 
     .specialist-badge {
       display: inline-block;
-      background: #47b2e4;
+      background: #19727A;
       color: #fff;
       padding: 0.3rem 1rem;
       border-radius: 20px;
@@ -104,7 +104,7 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: #37517e;
+      background: #1B3358;
       color: #fff;
       font-weight: 800;
       font-size: 1.1rem;
@@ -114,7 +114,7 @@
     }
     .playback-card h5 {
       font-weight: 700;
-      color: #37517e;
+      color: #1B3358;
       margin-bottom: 0.25rem;
     }
     .playback-card .playback-focus {
@@ -122,19 +122,19 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #47b2e4;
+      color: var(--accent-color);
       margin-bottom: 0.85rem;
     }
 
     /* Color-code each playback */
-    .pb-0 .playback-badge { background: #6ea8d8; }
-    .pb-0 { border-top: 4px solid #6ea8d8; }
-    .pb-1 .playback-badge { background: #3a9bd5; }
-    .pb-1 { border-top: 4px solid #3a9bd5; }
+    .pb-0 .playback-badge { background: #19727A; }
+    .pb-0 { border-top: 4px solid #19727A; }
+    .pb-1 .playback-badge { background: #176C73; }
+    .pb-1 { border-top: 4px solid #176C73; }
     .pb-2 .playback-badge { background: #2175b0; }
     .pb-2 { border-top: 4px solid #2175b0; }
-    .pb-3 .playback-badge { background: #37517e; }
-    .pb-3 { border-top: 4px solid #37517e; }
+    .pb-3 .playback-badge { background: #1B3358; }
+    .pb-3 { border-top: 4px solid #1B3358; }
 
     /* Deliverables list */
     .deliverable-list {
@@ -152,7 +152,7 @@
       gap: 0.5rem;
     }
     .deliverable-list li:last-child { border-bottom: none; }
-    .deliverable-list li i { color: #47b2e4; flex-shrink: 0; margin-top: 2px; }
+    .deliverable-list li i { color: var(--accent-color); flex-shrink: 0; margin-top: 2px; }
 
     /* Out-of-scope tag */
     .oos-note {
@@ -167,7 +167,7 @@
 
     /* AI role callout */
     .ai-role {
-      border-left: 3px solid #47b2e4;
+      border-left: 3px solid #19727A;
       padding: 0.5rem 0.75rem;
       margin-top: 0.85rem;
       background: #f8fdff;
@@ -175,7 +175,7 @@
       font-size: 0.85rem;
       color: #555;
     }
-    .ai-role i { color: #47b2e4; }
+    .ai-role i { color: var(--accent-color); }
 
     /* Principle cards */
     .principle-card {
@@ -188,12 +188,12 @@
     }
     .principle-card .icon {
       font-size: 2.2rem;
-      color: #47b2e4;
+      color: var(--accent-color);
       margin-bottom: 1rem;
     }
     .principle-card h6 {
       font-weight: 700;
-      color: #37517e;
+      color: #1B3358;
       margin-bottom: 0.5rem;
     }
 
@@ -201,10 +201,10 @@
     .method-banner {
       background: linear-gradient(135deg, #eaf6fd 0%, #f0f4ff 100%);
       border-radius: 12px;
-      border: 1px solid rgba(71,178,228,0.3);
+      border: 1px solid rgba(133,206,209,0.3);
       padding: 2rem;
     }
-    .method-banner h5 { color: #37517e; font-weight: 700; }
+    .method-banner h5 { color: #1B3358; font-weight: 700; }
 
     /* Step indicator strip */
     .step-strip {
@@ -227,11 +227,11 @@
     .step-strip .step-item.active { opacity: 1; }
 
     /* Scrum vs Playbacks comparison table */
-    .compare-table th { background: #37517e; color: #fff; border: none; padding: 0.85rem 1rem; }
+    .compare-table th { background: #1B3358; color: #fff; border: none; padding: 0.85rem 1rem; }
     .compare-table td { padding: 0.85rem 1rem; vertical-align: middle; border-color: #e9ecef; }
     .compare-table tr:nth-child(even) td { background: #f8f9fa; }
     .compare-table .highlight td { background: #eaf6fd !important; font-weight: 600; }
-    .check-yes { color: #47b2e4; font-size: 1.1rem; }
+    .check-yes { color: var(--accent-color); font-size: 1.1rem; }
     .check-no  { color: #adb5bd; font-size: 1.1rem; }
     .check-partial { color: #f0a500; font-size: 1.1rem; }
 
@@ -244,16 +244,16 @@
       height: 100%;
       border-top: 4px solid #dee2e6;
     }
-    .context-card.good { border-top-color: #47b2e4; }
+    .context-card.good { border-top-color: #19727A; }
     .context-card.bad  { border-top-color: #adb5bd; }
-    .context-card h6 { font-weight: 700; color: #37517e; margin-bottom: 0.75rem; }
+    .context-card h6 { font-weight: 700; color: #1B3358; margin-bottom: 0.75rem; }
     .context-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-    .context-card.good .icon { color: #47b2e4; }
+    .context-card.good .icon { color: var(--accent-color); }
     .context-card.bad  .icon { color: #adb5bd; }
 
     /* WhatsApp CTA */
     .wa-cta-box {
-      background: linear-gradient(135deg, #37517e 0%, #47b2e4 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #19727A 100%);
       border-radius: 14px;
       padding: 3rem 2rem;
       text-align: center;
@@ -330,7 +330,7 @@
 
           <div class="col-lg-6" data-aos="fade-right">
             <span class="specialist-badge"><i class="bi bi-patch-check me-1"></i> <span data-i18n="pb_badge">Purpose-Built for Business Process Automation</span></span>
-            <h2 style="font-weight: 700; color: #37517e;" data-i18n="pb_h2">Show Progress at Every Step, Not Just at the End</h2>
+            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="pb_h2">Show Progress at Every Step, Not Just at the End</h2>
             <p class="mt-3" data-i18n="pb_p1">
               Business Process Automation is not general software development. You are not building a new product from scratch, you are modeling, automating, and integrating a real process that already exists, with real owners, real systems, and real organizational expectations. That requires a delivery approach designed specifically for this context.
             </p>
@@ -346,7 +346,7 @@
           </div>
 
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-            <div style="background: linear-gradient(135deg, #37517e, #47b2e4); border-radius: 12px; padding: 2.5rem; color: #fff;">
+            <div style="background: linear-gradient(135deg, #1B3358, #19727A); border-radius: 12px; padding: 2.5rem; color: #fff;">
               <i class="bi bi-play-btn" style="font-size: 3rem; opacity: 0.9;"></i>
               <h4 class="mt-3 mb-2" style="font-weight: 700; color: #fff;" data-i18n="pb_why_h">Why "Playback"?</h4>
               <p style="opacity: 0.9; margin-bottom: 1.25rem;" data-i18n="pb_why_p">The term comes from the idea of <em>playing back</em> what the team has built, not just reporting on it, but actually running the process in front of the people who own it. It's a live, interactive checkpoint, not a status update.</p>
@@ -386,14 +386,14 @@
               <!-- Mini phase strip -->
               <p class="text-muted mb-2" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;" data-i18n="pb_phases_label">Neuron Method phases</p>
               <div class="step-strip">
-                <div class="step-item dim" style="background: #6ea8d8;" data-i18n="pb_ph1">Discover</div>
-                <div class="step-item dim" style="background: #3a9bd5;" data-i18n="pb_ph2">Define</div>
-                <div class="step-item dim" style="background: #2b87c5;" data-i18n="pb_ph3">Ideate</div>
+                <div class="step-item dim" style="background: #19727A;" data-i18n="pb_ph1">Discover</div>
+                <div class="step-item dim" style="background: #176C73;" data-i18n="pb_ph2">Define</div>
+                <div class="step-item dim" style="background: #145A63;" data-i18n="pb_ph3">Ideate</div>
                 <div class="step-item dim" style="background: #2175b0;" data-i18n="pb_ph4">Blueprint</div>
-                <div class="step-item active" style="background: #37517e;" data-i18n="pb_ph5">Validate ←</div>
-                <div class="step-item dim" style="background: #47b2e4;" data-i18n="pb_ph6">Accelerate</div>
+                <div class="step-item active" style="background: #1B3358;" data-i18n="pb_ph5">Validate ←</div>
+                <div class="step-item dim" style="background: #19727A;" data-i18n="pb_ph6">Accelerate</div>
               </div>
-              <p class="mt-2 mb-0" style="font-size: 0.8rem; color: #47b2e4; font-weight: 600;" data-i18n="pb_phases_note">Playbacks run here, and through implementation</p>
+              <p class="mt-2 mb-0" style="font-size: 0.8rem; color: var(--accent-color); font-weight: 600;" data-i18n="pb_phases_note">Playbacks run here, and through implementation</p>
             </div>
           </div>
         </div>
@@ -426,7 +426,7 @@
               <div class="ai-role">
                 <i class="bi bi-robot me-1"></i><span data-i18n="pb0_ai"><strong>AI assist:</strong> Analyzes existing documentation, transcripts, and system logs to generate a draft process model, giving the team a concrete starting point rather than a blank canvas.</span>
               </div>
-              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #37517e;" data-i18n="pb_deliv">Deliverables</p>
+              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #1B3358;" data-i18n="pb_deliv">Deliverables</p>
               <ul class="deliverable-list">
                 <li><i class="bi bi-check2"></i><span data-i18n="pb0_d1">Validated process diagram with swim-lanes and decision gateways</span></li>
                 <li><i class="bi bi-check2"></i><span data-i18n="pb0_d2">Participant model: roles, groups, and escalation rules</span></li>
@@ -455,7 +455,7 @@
               <div class="ai-role">
                 <i class="bi bi-robot me-1"></i><span data-i18n="pb1_ai"><strong>AI assist:</strong> AI agent behavior is demonstrated in simulation: stakeholders see how an agent would handle a task, what it would read and write, and when it would escalate to a human, before it's wired to live systems.</span>
               </div>
-              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #37517e;" data-i18n="pb_deliv">Deliverables</p>
+              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #1B3358;" data-i18n="pb_deliv">Deliverables</p>
               <ul class="deliverable-list">
                 <li><i class="bi bi-check2"></i><span data-i18n="pb1_d1">Fully navigable process with working task assignments and routing</span></li>
                 <li><i class="bi bi-check2"></i><span data-i18n="pb1_d2">User interfaces with field validation and business rules applied</span></li>
@@ -484,7 +484,7 @@
               <div class="ai-role">
                 <i class="bi bi-robot me-1"></i><span data-i18n="pb2_ai"><strong>AI assist:</strong> AI agents now operate against live system connections, demonstrating real decisions, real tool calls, and real outputs. The Playback shows the business exactly how the agent reasons and acts with production data.</span>
               </div>
-              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #37517e;" data-i18n="pb_deliv">Deliverables</p>
+              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #1B3358;" data-i18n="pb_deliv">Deliverables</p>
               <ul class="deliverable-list">
                 <li><i class="bi bi-check2"></i><span data-i18n="pb2_d1">Live integrations with all external systems and APIs</span></li>
                 <li><i class="bi bi-check2"></i><span data-i18n="pb2_d2">Business rule engine configured and validated with real data</span></li>
@@ -513,7 +513,7 @@
               <div class="ai-role">
                 <i class="bi bi-robot me-1"></i><span data-i18n="pb3_ai"><strong>AI assist:</strong> The full agent workflow runs end-to-end in a production-like environment. Observability dashboards are shown live, stakeholders see task counts, escalation rates, processing times, and agent decision logs.</span>
               </div>
-              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #37517e;" data-i18n="pb_deliv">Deliverables</p>
+              <p class="mt-3 mb-2" style="font-weight: 600; font-size: 0.9rem; color: #1B3358;" data-i18n="pb_deliv">Deliverables</p>
               <ul class="deliverable-list">
                 <li><i class="bi bi-check2"></i><span data-i18n="pb3_d1">Complete, end-to-end solution ready for User Acceptance Testing</span></li>
                 <li><i class="bi bi-check2"></i><span data-i18n="pb3_d2">End-user, administrator, and developer documentation</span></li>
@@ -570,8 +570,8 @@
 
         <div class="row mt-5" data-aos="fade-up" data-aos-delay="100">
           <div class="col-lg-10 offset-lg-1">
-            <div style="background: #fff; border-radius: 8px; padding: 2rem; border-left: 4px solid #47b2e4; box-shadow: 0 4px 20px rgba(0,0,0,0.07);">
-              <h5 style="color: #37517e; font-weight: 700;"><i class="bi bi-info-circle me-2 text-primary"></i><span data-i18n="pb_box_h">What Happens at Each Playback Session</span></h5>
+            <div style="background: #fff; border-radius: 8px; padding: 2rem; border-left: 4px solid #19727A; box-shadow: 0 4px 20px rgba(0,0,0,0.07);">
+              <h5 style="color: #1B3358; font-weight: 700;"><i class="bi bi-info-circle me-2 text-primary"></i><span data-i18n="pb_box_h">What Happens at Each Playback Session</span></h5>
               <p class="mb-2" data-i18n="pb_box_p1">Every Playback follows the same structure regardless of stage: the development team runs a live demonstration of the current solution, no slides, no mockups, while the business sponsor leads the review. Feedback is captured in real time against a predefined evaluation checklist. The session closes with a formal decision: <strong>pass</strong> (proceed to the next stage), <strong>conditional pass</strong> (proceed with documented change items), or <strong>repeat</strong> (specific issues must be resolved before proceeding).</p>
               <p class="mb-0" data-i18n="pb_box_p2">Internal testing always precedes the business Playback, the team validates their own work before putting it in front of stakeholders. This discipline keeps Playback sessions focused on business decisions, not bug discovery.</p>
             </div>
@@ -600,8 +600,8 @@
             </div>
           </div>
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-            <div class="context-card bad" style="border-top-color: #47b2e4;">
-              <div class="icon" style="color: #47b2e4;"><i class="bi bi-diagram-3"></i></div>
+            <div class="context-card bad" style="border-top-color: #19727A;">
+              <div class="icon" style="color: var(--accent-color);"><i class="bi bi-diagram-3"></i></div>
               <h6 data-i18n="pb_cc2_h">Playbacks is designed for process automation</h6>
               <p class="text-muted mb-0" data-i18n="pb_cc2_p">In BPA, there <em>is</em> a real process to model. There are real owners, real systems to integrate with, and real organizational expectations to meet. The work is not discovering what to build, it is implementing, integrating, and validating something that already exists in the business. That demands a stage-gate approach, not an open backlog.</p>
             </div>
@@ -684,8 +684,8 @@
 
         <div class="row mt-4" data-aos="fade-up" data-aos-delay="100">
           <div class="col-lg-10 offset-lg-1">
-            <div style="background: #fff; border-radius: 8px; padding: 1.75rem 2rem; border-left: 4px solid #47b2e4; box-shadow: 0 4px 20px rgba(0,0,0,0.07);">
-              <h5 style="color: #37517e; font-weight: 700;"><i class="bi bi-lightbulb me-2 text-primary"></i><span data-i18n="pb_coexist_h">Can they coexist?</span></h5>
+            <div style="background: #fff; border-radius: 8px; padding: 1.75rem 2rem; border-left: 4px solid #19727A; box-shadow: 0 4px 20px rgba(0,0,0,0.07);">
+              <h5 style="color: #1B3358; font-weight: 700;"><i class="bi bi-lightbulb me-2 text-primary"></i><span data-i18n="pb_coexist_h">Can they coexist?</span></h5>
               <p class="mb-0" data-i18n="pb_coexist_p">Yes, and many organizations use both. Scrum works well for building the <em>surrounding</em> product (web portals, mobile apps, reporting layers). Playbacks govern the <em>process core</em>: the BPM layer, integrations, business rules, and AI agent workflows. The two can run in parallel as separate tracks, coordinating at defined integration points, a model NeuronProcess applies regularly in hybrid delivery programs.</p>
             </div>
           </div>
@@ -716,7 +716,7 @@
         <div class="row" data-aos="zoom-in" data-aos-delay="100">
           <div class="col-xl-9 text-center text-xl-start">
             <h3 data-i18n="pb_cta_h3">Playbacks work best when the solution is designed well from the start.</h3>
-            <p data-i18n="pb_cta_p">The <a href="neuron-method.html" style="color: #47b2e4;">Neuron Method</a> ensures your team enters Playback 0 with a validated blueprint, so every subsequent checkpoint confirms progress, not direction.</p>
+            <p data-i18n="pb_cta_p">The <a href="neuron-method.html" style="color: var(--accent-color);">Neuron Method</a> ensures your team enters Playback 0 with a validated blueprint, so every subsequent checkpoint confirms progress, not direction.</p>
           </div>
           <div class="col-xl-3 cta-btn-container text-center">
             <a class="cta-btn align-middle" href="neuron-method.html" data-i18n="pb_cta_btn">Explore the Method</a>
