@@ -146,6 +146,8 @@ window.translations = {
     "hero_stat3": "fewer errors",
     "hero_btn_explore": "Explore AI Agents",
     "hero_btn_touch": "Get in Touch",
+    "hero_status": "AGENTS ONLINE · 24/7",
+    "hero_scroll": "SCROLL",
 
     "about_title": "About Us",
     "about_sub": "We are a process automation and AI specialist firm based in Querétaro, Mexico, partnering with organizations across Latin America and beyond.",
@@ -1010,6 +1012,8 @@ window.translations = {
     "hero_stat3": "menos errores",
     "hero_btn_explore": "Explorar Agentes de IA",
     "hero_btn_touch": "Contáctenos",
+    "hero_status": "AGENTES EN LÍNEA · 24/7",
+    "hero_scroll": "DESLIZA",
 
     "about_title": "Nosotros",
     "about_sub": "Somos una firma especialista en automatización de procesos e IA con sede en Querétaro, México, colaborando con organizaciones en toda América Latina y más allá.",

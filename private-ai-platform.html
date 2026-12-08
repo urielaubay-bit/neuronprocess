@@ -64,6 +64,8 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/theme-neural.css?v=2027" rel="stylesheet">
 
   <style>
     .page-title {
@@ -90,16 +92,16 @@
 
     /* ── Cost table ─────────────────────────────────────────── */
     .cost-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    .cost-table th { background: #1B3358; color: #fff; padding: 0.7rem 1rem; font-weight: 600; border: none; }
-    .cost-table td { padding: 0.65rem 1rem; border-bottom: 1px solid #e8edf4; color: #444; }
+    .cost-table th { background: #12233D; color: #fff; padding: 0.7rem 1rem; font-weight: 600; border: none; }
+    .cost-table td { padding: 0.65rem 1rem; border-bottom: 1px solid rgba(133,206,209,.16); color: #9DB0C4; }
     .cost-table tr:last-child td { border-bottom: none; font-weight: 700; font-size: 1rem; }
-    .cost-table .total-row td { background: #fff9e6; color: #b45309; }
-    .cost-table .platform-row td { background: #edfaf3; color: #166534; }
+    .cost-table .total-row td { background: rgba(14,26,44,.62); color: #F5B97A; }
+    .cost-table .platform-row td { background: rgba(14,26,44,.62); color: #6EE7A0; }
     .cost-table td:last-child { text-align: right; }
 
     /* ── Architecture Diagram ────────────────────────────────── */
     .arch-diagram {
-      background: #f8faff;
+      background: rgba(14,26,44,.62);
       border-radius: 16px;
       padding: 2rem;
       border: 1px solid #dce8f4;
@@ -119,7 +121,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: #1B3358;
+      color: #FFFFFF;
       margin-bottom: 0.65rem;
       display: flex;
       align-items: center;
@@ -127,12 +129,12 @@
     }
     .arch-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .arch-chip {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border: 1px solid #c8d8ec;
       border-radius: 6px;
       padding: 0.22rem 0.65rem;
       font-size: 0.79rem;
-      color: #1B3358;
+      color: #FFFFFF;
       font-weight: 500;
     }
     .arch-arrow {
@@ -166,7 +168,7 @@
 
     /* ── Stack Component Cards ───────────────────────────────── */
     .stack-card {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border-radius: 12px;
       padding: 1.5rem;
       border: 1px solid #e0e9f5;
@@ -182,12 +184,12 @@
       margin-bottom: 1rem;
     }
     .stack-icon i { font-size: 1.4rem; color: #fff; }
-    .stack-card h5 { color: #1B3358; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
-    .stack-card p { font-size: 0.88rem; color: #666; margin-bottom: 0.75rem; }
+    .stack-card h5 { color: #FFFFFF; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+    .stack-card p { font-size: 0.88rem; color: #9DB0C4; margin-bottom: 0.75rem; }
     .stack-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .stack-tag {
-      background: #eaf2fb;
-      color: #1B3358;
+      background: rgba(14,26,44,.62);
+      color: #FFFFFF;
       border-radius: 4px;
       padding: 0.15rem 0.55rem;
       font-size: 0.75rem;
@@ -196,7 +198,7 @@
 
     /* ── Agent Library ───────────────────────────────────────── */
     .agent-card {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border-radius: 12px;
       padding: 1.5rem;
       border: 1px solid #e0e9f5;
@@ -205,7 +207,7 @@
       transition: box-shadow 0.2s;
     }
     .agent-card:hover { box-shadow: 0 6px 24px rgba(27,51,88,0.1); }
-    .agent-card h5 { color: #1B3358; font-weight: 700; font-size: 0.97rem; margin-bottom: 0.3rem; }
+    .agent-card h5 { color: #FFFFFF; font-weight: 700; font-size: 0.97rem; margin-bottom: 0.3rem; }
     .agent-card .agent-trigger {
       font-size: 0.75rem;
       color: var(--accent-color);
@@ -213,10 +215,10 @@
       margin-bottom: 0.6rem;
       display: block;
     }
-    .agent-card p { font-size: 0.87rem; color: #555; margin-bottom: 0.75rem; }
+    .agent-card p { font-size: 0.87rem; color: #9DB0C4; margin-bottom: 0.75rem; }
     .agent-saves {
-      background: #edfaf3;
-      color: #166534;
+      background: rgba(14,26,44,.62);
+      color: #6EE7A0;
       border-radius: 6px;
       padding: 0.3rem 0.7rem;
       font-size: 0.78rem;
@@ -230,16 +232,16 @@
       padding: 2rem;
       height: 100%;
     }
-    .deploy-cloud { background: #f0f8ff; border: 2px solid #19727A; }
-    .deploy-onprem { background: #f4f0ff; border: 2px solid #1B3358; }
+    .deploy-cloud { background: rgba(14,26,44,.62); border: 2px solid #19727A; }
+    .deploy-onprem { background: rgba(14,26,44,.62); border: 2px solid #1B3358; }
     .deploy-card h4 { font-weight: 700; margin-bottom: 0.3rem; }
-    .deploy-cloud h4 { color: #1a6fa0; }
-    .deploy-onprem h4 { color: #1B3358; }
-    .deploy-card .deploy-subtitle { font-size: 0.85rem; color: #5B6472; margin-bottom: 1.25rem; }
+    .deploy-cloud h4 { color: #85CED1; }
+    .deploy-onprem h4 { color: #FFFFFF; }
+    .deploy-card .deploy-subtitle { font-size: 0.85rem; color: #9DB0C4; margin-bottom: 1.25rem; }
     .deploy-card ul { list-style: none; padding: 0; margin-bottom: 1.5rem; }
-    .deploy-card ul li { font-size: 0.9rem; color: #444; margin-bottom: 0.55rem; padding-left: 1.4rem; position: relative; }
+    .deploy-card ul li { font-size: 0.9rem; color: #9DB0C4; margin-bottom: 0.55rem; padding-left: 1.4rem; position: relative; }
     .deploy-card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-color); font-weight: 700; }
-    .deploy-onprem ul li::before { color: #1B3358; }
+    .deploy-onprem ul li::before { color: #FFFFFF; }
     .deploy-best {
       font-size: 0.8rem;
       font-weight: 600;
@@ -247,12 +249,12 @@
       border-radius: 20px;
       display: inline-block;
     }
-    .deploy-cloud .deploy-best { background: #ddf0fb; color: #1a6fa0; }
-    .deploy-onprem .deploy-best { background: #e8e4f8; color: #1B3358; }
+    .deploy-cloud .deploy-best { background: rgba(14,26,44,.62); color: #85CED1; }
+    .deploy-onprem .deploy-best { background: rgba(14,26,44,.62); color: #FFFFFF; }
 
     /* ── Pricing Cards ───────────────────────────────────────── */
     .pricing-card {
-      background: #fff;
+      background: rgba(14,26,44,.62);
       border-radius: 14px;
       padding: 2rem 1.5rem;
       border: 2px solid #e0e9f5;
@@ -274,14 +276,14 @@
       border-radius: 20px;
       white-space: nowrap;
     }
-    .pricing-card h5 { font-weight: 700; color: #1B3358; margin-bottom: 0.25rem; }
-    .pricing-card .pricing-target { font-size: 0.82rem; color: #5B6472; margin-bottom: 1rem; }
-    .pricing-price { font-size: 2rem; font-weight: 800; color: #1B3358; line-height: 1; }
-    .pricing-price span { font-size: 0.9rem; font-weight: 400; color: #5B6472; }
-    .pricing-alt { font-size: 0.82rem; color: #666; margin-top: 0.25rem; margin-bottom: 1.25rem; }
-    .pricing-card hr { border-color: #e8edf4; margin: 1rem 0; }
+    .pricing-card h5 { font-weight: 700; color: #FFFFFF; margin-bottom: 0.25rem; }
+    .pricing-card .pricing-target { font-size: 0.82rem; color: #9DB0C4; margin-bottom: 1rem; }
+    .pricing-price { font-size: 2rem; font-weight: 800; color: #FFFFFF; line-height: 1; }
+    .pricing-price span { font-size: 0.9rem; font-weight: 400; color: #9DB0C4; }
+    .pricing-alt { font-size: 0.82rem; color: #9DB0C4; margin-top: 0.25rem; margin-bottom: 1.25rem; }
+    .pricing-card hr { border-color: rgba(133,206,209,.16); margin: 1rem 0; }
     .pricing-card ul { list-style: none; padding: 0; margin: 0; }
-    .pricing-card ul li { font-size: 0.875rem; color: #555; margin-bottom: 0.5rem; padding-left: 1.4rem; position: relative; }
+    .pricing-card ul li { font-size: 0.875rem; color: #9DB0C4; margin-bottom: 0.5rem; padding-left: 1.4rem; position: relative; }
     .pricing-card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-color); font-weight: 700; }
 
     /* ── WhatsApp CTA ────────────────────────────────────────── */
@@ -364,7 +366,7 @@
 
           <div class="col-lg-6" data-aos="fade-right">
             <span class="specialist-badge"><i class="bi bi-shield-lock me-1"></i> <span data-i18n="pai_badge">Self-Hosted · Sovereign · Scalable</span></span>
-            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="pai_h2">Your Private AI Platform. Your Rules. Your Code Stays Inside.</h2>
+            <h2 style="font-weight: 700; color: #FFFFFF;" data-i18n="pai_h2">Your Private AI Platform. Your Rules. Your Code Stays Inside.</h2>
             <p class="mt-3" data-i18n="pai_p1">
               Your engineering team is already paying $60–80 per developer per month across GitHub Copilot, Cursor, ChatGPT, and other AI tools, while your source code flows through third-party APIs you don't control.
             </p>
@@ -417,7 +419,7 @@
         <div class="row gy-5 align-items-start">
 
           <div class="col-lg-6" data-aos="fade-right">
-            <h5 style="color: #1B3358; font-weight: 700; margin-bottom: 1rem;" data-i18n="pai_cost_t1">Current spend, 50-developer team</h5>
+            <h5 style="color: #FFFFFF; font-weight: 700; margin-bottom: 1rem;" data-i18n="pai_cost_t1">Current spend, 50-developer team</h5>
             <table class="cost-table">
               <thead>
                 <tr>
@@ -459,23 +461,23 @@
                 </tr>
               </tbody>
             </table>
-            <p class="mt-3" style="font-size: 0.85rem; color: #666;" data-i18n="pai_cost_note">Plus: code stays inside. Plus: the model knows your codebase. Plus: one bill, not four.</p>
+            <p class="mt-3" style="font-size: 0.85rem; color: #9DB0C4;" data-i18n="pai_cost_note">Plus: code stays inside. Plus: the model knows your codebase. Plus: one bill, not four.</p>
           </div>
 
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-            <h5 style="color: #1B3358; font-weight: 700; margin-bottom: 1rem;" data-i18n="pai_cost_t2">What current tools don't give you</h5>
+            <h5 style="color: #FFFFFF; font-weight: 700; margin-bottom: 1rem;" data-i18n="pai_cost_t2">What current tools don't give you</h5>
             <div class="d-flex flex-column gap-3">
-              <div style="background: #fff; border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #ef4444;">
-                <strong style="color: #b91c1c;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc1_h">No IP protection</span></strong>
-                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #555;" data-i18n="pai_nc1_p">Your source code is sent to third-party APIs on every completion request. Legal and compliance teams often don't know this is happening.</p>
+              <div style="background: rgba(14,26,44,.62); border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #ef4444;">
+                <strong style="color: #F49A9A;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc1_h">No IP protection</span></strong>
+                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #9DB0C4;" data-i18n="pai_nc1_p">Your source code is sent to third-party APIs on every completion request. Legal and compliance teams often don't know this is happening.</p>
               </div>
-              <div style="background: #fff; border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #f59e0b;">
-                <strong style="color: #b45309;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc2_h">No codebase awareness</span></strong>
-                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #555;" data-i18n="pai_nc2_p">Public models know nothing about your architecture, naming conventions, internal libraries, or business domain. Every context window starts from zero.</p>
+              <div style="background: rgba(14,26,44,.62); border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #f59e0b;">
+                <strong style="color: #F5B97A;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc2_h">No codebase awareness</span></strong>
+                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #9DB0C4;" data-i18n="pai_nc2_p">Public models know nothing about your architecture, naming conventions, internal libraries, or business domain. Every context window starts from zero.</p>
               </div>
-              <div style="background: #fff; border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #8b5cf6;">
-                <strong style="color: #6d28d9;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc3_h">No organizational control</span></strong>
-                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #555;" data-i18n="pai_nc3_p">Multiple subscriptions, multiple policies, no usage visibility per team or project. Finance sees a dozen separate SaaS line items.</p>
+              <div style="background: rgba(14,26,44,.62); border-radius: 10px; padding: 1.1rem 1.25rem; border-left: 4px solid #8b5cf6;">
+                <strong style="color: #A79BFA;"><i class="bi bi-x-circle me-2"></i><span data-i18n="pai_nc3_h">No organizational control</span></strong>
+                <p class="mb-0 mt-1" style="font-size: 0.87rem; color: #9DB0C4;" data-i18n="pai_nc3_p">Multiple subscriptions, multiple policies, no usage visibility per team or project. Finance sees a dozen separate SaaS line items.</p>
               </div>
             </div>
           </div>
@@ -919,7 +921,7 @@
         </div>
 
         <div class="text-center mt-4" data-aos="fade-up">
-          <p style="color: #666; font-size: 0.9rem;" data-i18n="pai_pilot">All plans include a <strong>30-day pilot</strong> starting with one agent so your team can validate ROI before committing. Setup fee applies for on-premise deployments.</p>
+          <p style="color: #9DB0C4; font-size: 0.9rem;" data-i18n="pai_pilot">All plans include a <strong>30-day pilot</strong> starting with one agent so your team can validate ROI before committing. Setup fee applies for on-premise deployments.</p>
         </div>
 
       </div>
@@ -1012,15 +1014,15 @@
     <div class="container copyright text-center mt-4">
       <div class="footer-partners mb-3 d-flex flex-wrap justify-content-center align-items-center gap-3">
         <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener" aria-label="Member of the NVIDIA Inception Program">
-          <img src="assets/img/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/inception-badge.png" alt="NVIDIA Inception Program — Member" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://canonical.com/" target="_blank" rel="noopener" aria-label="Canonical Partner">
-          <img src="assets/img/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:#fff;padding:14px;border-radius:8px;">
+          <img src="assets/img/mono/canonical.png" alt="Canonical Partner" style="height:80px;width:auto;background:rgba(14,26,44,.62);padding:14px;border-radius:8px;">
         </a>
         <a href="https://www.anthropic.com/" target="_blank" rel="noopener" aria-label="Anthropic Partner"
-           style="display:inline-flex;align-items:center;gap:10px;height:80px;background:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;">
-          <img src="assets/img/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
-          <span style="font-size:.95rem;font-weight:600;color:#1a1a1a;letter-spacing:-0.01em;">Anthropic Partner</span>
+           style="display:inline-flex;align-items:center;gap:10px;height:80px;padding:14px 22px;text-decoration:none;">
+          <img src="assets/img/mono/anthropic.png" alt="Anthropic" style="height:34px;width:auto;flex:none;">
+          <span style="font-size:.95rem;font-weight:600;color:#E6EEF5;letter-spacing:-0.01em;">Anthropic Partner</span>
         </a>
       </div>
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Neuron Process</strong> <span data-i18n="footer_rights">All Rights Reserved</span></p>
