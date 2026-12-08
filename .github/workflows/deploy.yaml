@@ -21,8 +21,33 @@ jobs:
           role-to-assume: arn:aws:iam::439712476071:role/neuron-git-role
           aws-region: us-west-2
 
+      # The source is the repo root, and actions/checkout leaves .git there.
+      # Without these excludes the whole repository was served as static
+      # files: /.git/config answered 200 until 2026-12-07. Same leak as
+      # digitalmonk.mx (2026-12-04).
       - name: Deploy to S3
-        run: aws s3 sync . s3://www.neuronprocess.com
+        run: |
+          aws s3 sync . s3://www.neuronprocess.com \
+            --exclude ".git/*" --exclude ".github/*" --exclude ".gitignore" \
+            --exclude ".env*" --exclude "*.DS_Store" --exclude "README.md" --exclude "Readme.txt"
+
+      # Excluded paths are never deleted by sync, so what already leaked has to
+      # be removed explicitly. Idempotent: an empty prefix is a no-op.
+      - name: Remove repository internals from the bucket
+        run: |
+          for prefix in .git/ .github/; do
+            aws s3 rm "s3://www.neuronprocess.com/$prefix" --recursive --quiet
+          done
+          for key in .gitignore README.md Readme.txt .DS_Store; do
+            aws s3 rm "s3://www.neuronprocess.com/$key" --quiet || true
+          done
+
+      # A mistyped exclude is silent, so check the bucket itself.
+      - name: Assert no repository internals are published
+        run: |
+          leaked=$(aws s3 ls s3://www.neuronprocess.com/.git/ --recursive | head -1)
+          if [ -n "$leaked" ]; then echo "FAIL: .git is in the bucket: $leaked"; exit 1; fi
+          echo "ok: no .git in the bucket"
 
       - name: Invalidate CloudFront
         run: |

@@ -68,18 +68,18 @@
   <style>
     .page-title {
       padding: 60px 0 30px;
-      background: linear-gradient(135deg, #37517e 0%, #2c3e6b 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #2c3e6b 100%);
       color: #fff;
     }
     .page-title h1 { color: #fff; }
     .page-title .breadcrumbs ol { background: transparent; padding: 0; }
-    .page-title .breadcrumbs a { color: #47b2e4; }
+    .page-title .breadcrumbs a { color: var(--accent-color); }
     .page-title .breadcrumbs .current { color: rgba(255,255,255,0.7); }
     .page-title .breadcrumbs li + li::before { content: "/"; padding: 0 0.5rem; color: rgba(255,255,255,0.4); }
 
     .specialist-badge {
       display: inline-block;
-      background: #47b2e4;
+      background: #19727A;
       color: #fff;
       padding: 0.3rem 1rem;
       border-radius: 20px;
@@ -109,8 +109,8 @@
       transition: flex 0.3s;
     }
     .spectrum-col:hover { flex: 1.25; }
-    .s1 { background: #8aa4c0; }
-    .s2 { background: #5b87b8; }
+    .s1 { background: #19727A; }
+    .s2 { background: #145A63; }
     .s3 { background: #2f6ea0; }
     .s4 { background: #2563a0; }
     .s5 { background: #1a4d80; }
@@ -128,8 +128,8 @@
       border-bottom: 18px solid transparent;
       z-index: 2;
     }
-    .s1::after { border-left: 12px solid #8aa4c0; }
-    .s2::after { border-left: 12px solid #5b87b8; }
+    .s1::after { border-left: 12px solid #19727A; }
+    .s2::after { border-left: 12px solid #145A63; }
     .s3::after { border-left: 12px solid #2f6ea0; }
     .s4::after { border-left: 12px solid #2563a0; }
     .s5::after { display: none; }
@@ -179,7 +179,7 @@
       margin-top: 0.5rem;
       padding: 0 0.25rem;
       font-size: 0.78rem;
-      color: #888;
+      color: #5B6472;
     }
     .spectrum-axis span { font-weight: 600; }
 
@@ -190,16 +190,16 @@
       padding: 1.75rem;
       box-shadow: 0 4px 20px rgba(0,0,0,0.07);
       height: 100%;
-      border-top: 4px solid #47b2e4;
+      border-top: 4px solid #19727A;
     }
     .dimension-card .icon {
       font-size: 2rem;
-      color: #47b2e4;
+      color: var(--accent-color);
       margin-bottom: 0.85rem;
     }
     .dimension-card h6 {
       font-weight: 700;
-      color: #37517e;
+      color: #1B3358;
       margin-bottom: 0.5rem;
     }
     .dimension-card .dim-tags {
@@ -224,19 +224,19 @@
       padding: 1.5rem 1.75rem;
       box-shadow: 0 4px 20px rgba(0,0,0,0.07);
       height: 100%;
-      border-left: 5px solid #47b2e4;
+      border-left: 5px solid #19727A;
     }
     .platform-card .cat-label {
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: #47b2e4;
+      color: var(--accent-color);
       margin-bottom: 0.5rem;
     }
     .platform-card h6 {
       font-weight: 700;
-      color: #37517e;
+      color: #1B3358;
       margin-bottom: 0.75rem;
     }
     .platform-card .tool-list {
@@ -247,15 +247,15 @@
     }
     .tool-badge {
       background: #f0f4f8;
-      color: #37517e;
+      color: #1B3358;
       border-radius: 8px;
       padding: 0.25rem 0.7rem;
       font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid #dee2e6;
     }
-    .platform-card.featured { border-left-color: #37517e; background: linear-gradient(135deg, #f8faff 0%, #fff 100%); }
-    .platform-card.featured .cat-label { color: #37517e; }
+    .platform-card.featured { border-left-color: #1B3358; background: linear-gradient(135deg, #f8faff 0%, #fff 100%); }
+    .platform-card.featured .cat-label { color: #1B3358; }
 
     /* ── Lifecycle strip ─────────────────────────────────── */
     .lifecycle-strip {
@@ -290,20 +290,20 @@
       border-bottom: 14px solid transparent;
       z-index: 2;
     }
-    .lc-1 { background: #6ea8d8; }
-    .lc-1::after { border-left: 10px solid #6ea8d8; }
-    .lc-2 { background: #3a9bd5; }
-    .lc-2::after { border-left: 10px solid #3a9bd5; }
+    .lc-1 { background: #19727A; }
+    .lc-1::after { border-left: 10px solid #19727A; }
+    .lc-2 { background: #176C73; }
+    .lc-2::after { border-left: 10px solid #176C73; }
     .lc-3 { background: #2175b0; }
     .lc-3::after { border-left: 10px solid #2175b0; }
-    .lc-4 { background: #37517e; }
-    .lc-4::after { border-left: 10px solid #37517e; }
-    .lc-5 { background: #47b2e4; }
+    .lc-4 { background: #1B3358; }
+    .lc-4::after { border-left: 10px solid #1B3358; }
+    .lc-5 { background: #19727A; }
     .lc-5::after { display: none; }
 
     /* ── WhatsApp CTA ───────────────────────────────────── */
     .wa-cta-box {
-      background: linear-gradient(135deg, #37517e 0%, #47b2e4 100%);
+      background: linear-gradient(135deg, #1B3358 0%, #19727A 100%);
       border-radius: 14px;
       padding: 3rem 2rem;
       text-align: center;
@@ -386,7 +386,7 @@
 
           <div class="col-lg-6" data-aos="fade-right">
             <span class="specialist-badge"><i class="bi bi-patch-check me-1"></i> <span data-i18n="pa_badge">End-to-End Automation Partner</span></span>
-            <h2 style="font-weight: 700; color: #37517e;" data-i18n="pa_h2">More Than Connecting Apps. Engineering Process Excellence.</h2>
+            <h2 style="font-weight: 700; color: #1B3358;" data-i18n="pa_h2">More Than Connecting Apps. Engineering Process Excellence.</h2>
             <p class="mt-3" data-i18n="pa_p1">
               Any tool vendor will tell you automation is easy, just drag, drop, connect. And for a simple two-app integration, they're right. But real business processes are not simple. They span multiple systems, carry transactional risk, have SLA obligations, fail in unpredictable ways, and must keep running reliably for years.
             </p>
@@ -402,7 +402,7 @@
           </div>
 
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-            <div style="background: linear-gradient(135deg, #37517e, #47b2e4); border-radius: 12px; padding: 2.5rem; color: #fff;">
+            <div style="background: linear-gradient(135deg, #1B3358, #19727A); border-radius: 12px; padding: 2.5rem; color: #fff;">
               <i class="bi bi-gear-wide-connected" style="font-size: 3rem; opacity: 0.9;"></i>
               <h4 class="mt-3 mb-3" style="font-weight: 700; color: #fff;" data-i18n="pa_pg_title">What "Production-Grade" Means</h4>
               <p style="opacity: 0.9; margin-bottom: 1.25rem;" data-i18n="pa_pg_p">Most automations work fine on day one. Production-grade automations still work correctly on day 500, after the third-party API changed, after a network blip mid-transaction, after the payload schema shifted, after someone sent a duplicate event. That reliability requires deliberate engineering, not just configuration.</p>
@@ -573,8 +573,8 @@
 
           <!-- Transactionability -->
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
-            <div class="dimension-card" style="border-top-color: #37517e;">
-              <div class="icon" style="color: #37517e;"><i class="bi bi-lock-fill"></i></div>
+            <div class="dimension-card" style="border-top-color: #1B3358;">
+              <div class="icon" style="color: #1B3358;"><i class="bi bi-lock-fill"></i></div>
               <h6 style="color: #2c3e6b;" data-i18n="pa_d4_h">Transactionability</h6>
               <p class="text-muted" style="font-size: 0.9rem;" data-i18n="pa_d4_p1">What happens when step 4 of 7 fails? In a database, you rollback. In a distributed automation spanning multiple systems, there is no rollback, you need <strong>compensating transactions</strong>: explicit undo steps that reverse what already happened.</p>
               <p class="text-muted" style="font-size: 0.88rem;" data-i18n="pa_d4_p2">This is where most automation platforms leave you on your own. Designing compensating flows, idempotency keys, and dead-letter handling is where our experience is most valuable.</p>
@@ -592,8 +592,8 @@
         <!-- Transactionability deep-dive -->
         <div class="row mt-5" data-aos="fade-up" data-aos-delay="100">
           <div class="col-lg-10 offset-lg-1">
-            <div style="background: #f8f9fa; border-radius: 10px; padding: 2rem; border-left: 4px solid #37517e; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
-              <h5 style="color: #37517e; font-weight: 700;"><i class="bi bi-lock me-2"></i><span data-i18n="pa_dd_title">Why Transactionability Is Our Core Differentiator</span></h5>
+            <div style="background: #f8f9fa; border-radius: 10px; padding: 2rem; border-left: 4px solid #1B3358; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+              <h5 style="color: #1B3358; font-weight: 700;"><i class="bi bi-lock me-2"></i><span data-i18n="pa_dd_title">Why Transactionability Is Our Core Differentiator</span></h5>
               <p class="mb-2" data-i18n="pa_dd_p1">Most automation vendors show demos where every step succeeds. We design for the other scenario, because in production, things fail. A payment gateway times out after the order is created. An ERP record is written but the CRM update fails. A file is processed twice because a webhook fired twice.</p>
               <p class="mb-0" data-i18n="pa_dd_p2">Handling these cases correctly requires understanding distributed system principles that go far beyond platform configuration: <strong>saga patterns</strong> for multi-system transactions, <strong>idempotency keys</strong> to safely handle retries, <strong>eventual consistency</strong> strategies when systems can't synchronize instantly, and <strong>dead-letter queues</strong> with structured alerting for failures that can't be automatically recovered. This knowledge comes from years of implementing complex BPM solutions, not from reading platform documentation.</p>
             </div>
@@ -725,24 +725,24 @@
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div style="text-align: center; padding: 1.5rem;">
-              <i class="bi bi-search" style="font-size: 2.5rem; color: #47b2e4; margin-bottom: 1rem; display: block;"></i>
-              <h6 style="font-weight: 700; color: #37517e;" data-i18n="pa_lcc1_h">Start with Understanding</h6>
+              <i class="bi bi-search" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+              <h6 style="font-weight: 700; color: #1B3358;" data-i18n="pa_lcc1_h">Start with Understanding</h6>
               <p class="text-muted" style="font-size: 0.9rem;" data-i18n="pa_lcc1_p">A <a href="maturity-assessment.html">Maturity Assessment</a> baseline tells us which processes are ready to automate, which need to be standardized first, and where the highest ROI opportunity lies. We never automate a broken process.</p>
             </div>
           </div>
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="150">
             <div style="text-align: center; padding: 1.5rem;">
-              <i class="bi bi-lightbulb" style="font-size: 2.5rem; color: #47b2e4; margin-bottom: 1rem; display: block;"></i>
-              <h6 style="font-weight: 700; color: #37517e;" data-i18n="pa_lcc2_h">Design Before Building</h6>
+              <i class="bi bi-lightbulb" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+              <h6 style="font-weight: 700; color: #1B3358;" data-i18n="pa_lcc2_h">Design Before Building</h6>
               <p class="text-muted" style="font-size: 0.9rem;" data-i18n="pa_lcc2_p">The <a href="neuron-method.html">Neuron Method</a> workshop produces a validated TO-BE process blueprint before implementation begins, with human, automation, and AI agent ownership clearly assigned for every step.</p>
             </div>
           </div>
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div style="text-align: center; padding: 1.5rem;">
-              <i class="bi bi-play-circle" style="font-size: 2.5rem; color: #47b2e4; margin-bottom: 1rem; display: block;"></i>
-              <h6 style="font-weight: 700; color: #37517e;" data-i18n="pa_lcc3_h">Deliver Iteratively with Validation</h6>
+              <i class="bi bi-play-circle" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; display: block;"></i>
+              <h6 style="font-weight: 700; color: #1B3358;" data-i18n="pa_lcc3_h">Deliver Iteratively with Validation</h6>
               <p class="text-muted" style="font-size: 0.9rem;" data-i18n="pa_lcc3_p">The <a href="playbacks-methodology.html">Playbacks Methodology</a> structures implementation into four checkpoints, each validated by the business before the next stage begins. No big-bang go-lives, no surprise discoveries at UAT.</p>
             </div>
           </div>
