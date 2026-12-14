@@ -32,6 +32,21 @@
   --nav-font: "Space Grotesk", "Inter", sans-serif;
   --mono-font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* One type scale for the whole site. Pages used to set their own sizes and
+     weights, so the same kind of heading read 24px/600 on one page, 26px/700
+     on the next and 34px/400 on a third. */
+  --fs-h1: clamp(34px, 5vw, 52px);
+  --fs-h2: clamp(26px, 3.2vw, 36px);
+  --fs-h3: clamp(20px, 2.2vw, 24px);
+  --fs-h4: 18px;
+  --fs-h5: 16px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-nav: 16px;
+  --lh-body: 1.65;
+  --lh-heading: 1.2;
+  --fw-heading: 600;
+
   --background-color: var(--ns-void);
   --default-color: var(--ns-text);
   --heading-color: #FFFFFF;
@@ -87,6 +102,32 @@ body::before {
 main, .main, footer, section { position: relative; z-index: 1; }
 
 h1, h2, h3, h4, h5, h6 { font-family: var(--heading-font); letter-spacing: -.01em; }
+
+/* ---------- Type system ----------
+   !important on purpose: the page-level <style> blocks and main.css component
+   rules carry their own sizes, and this file is what makes every page one
+   site. The hero title, the wordmark and the dashboard figures keep their
+   own scale. */
+body { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 400; }
+main :is(h1, h2, h3, h4, h5, h6):not(.ns-title):not(.sitename) {
+  font-family: var(--heading-font) !important;
+  font-weight: var(--fw-heading) !important;
+  line-height: var(--lh-heading);
+  letter-spacing: -.01em;
+}
+main h1:not(.ns-title):not(.sitename) { font-size: var(--fs-h1) !important; }
+main h2 { font-size: var(--fs-h2) !important; }
+main h3 { font-size: var(--fs-h3) !important; }
+main h4 { font-size: var(--fs-h4) !important; }
+main h5, main h6 { font-size: var(--fs-h5) !important; }
+main p:not(.ns-lead), main li, main td, main th, main label, main input, main textarea, main select {
+  font-family: var(--default-font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+main p:not(.ns-lead) { font-weight: 400; }
+main small, main .small, .footer p, .footer li, .footer a { font-size: var(--fs-small); }
+.btn, button, .btn-getstarted, .lang-switch button { font-family: var(--nav-font) !important; font-weight: 500; }
 a { color: var(--ns-aqua); }
 a:hover { color: var(--ns-aqua-bright); }
 ::selection { background: rgba(133, 206, 209, .35); color: #fff; }
@@ -111,16 +152,30 @@ a:hover { color: var(--ns-aqua-bright); }
   letter-spacing: .02em;
 }
 
-/* Mobile menu: a dark glass sheet over a dimmed page. */
+/* Mobile menu: a compact card under the toggle, over a dimmed page.
+   The template stretches the list to inset 60px 20px 20px (the full screen),
+   so four links sat in a sheet taller than the phone. The card is now as tall
+   as its links, anchored top right where the toggle is, and the close icon
+   stays exactly where the open icon was instead of jumping onto the EN/ES
+   switch. */
 @media (max-width: 1199px) {
-  .mobile-nav-active .navmenu { background: rgba(4, 7, 13, .78) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .mobile-nav-active .navmenu { background: rgba(4, 7, 13, .72) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .mobile-nav-active .navmenu > ul {
-    background: #070D18 !important; border: 1px solid var(--ns-line-strong); border-radius: 4px;
-    box-shadow: 0 0 0 1px rgba(148,78,135,.25), 0 30px 80px -20px rgba(0,0,0,.9);
+    inset: 68px 12px auto auto;
+    width: min(260px, calc(100vw - 24px));
+    max-height: calc(100dvh - 88px);
+    padding: 6px 0;
+    background: #070D18 !important; border: 1px solid var(--ns-line-strong); border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(148,78,135,.25), 0 24px 60px -16px rgba(0,0,0,.9);
   }
-  .navmenu ul a, .navmenu ul a:focus { color: var(--ns-text) !important; font-family: var(--nav-font); padding: 12px 20px; }
+  .navmenu ul li + li { border-top: 1px solid var(--ns-line); }
+  .navmenu ul a, .navmenu ul a:focus {
+    color: var(--ns-text) !important; font-family: var(--nav-font);
+    font-size: var(--fs-nav); font-weight: 500; padding: 13px 20px;
+  }
   .navmenu ul a:hover, .navmenu ul .active, .navmenu ul .active:focus { color: var(--ns-aqua) !important; }
   .mobile-nav-toggle { color: var(--ns-text) !important; }
+  .mobile-nav-active .mobile-nav-toggle { font-size: 28px; z-index: 9999; }
 }
 .index-page .header { background-color: rgba(4, 7, 13, .15) !important; border-bottom-color: transparent; }
 .index-page.scrolled .header { background-color: rgba(4, 7, 13, .92) !important; border-bottom-color: var(--ns-line); }
