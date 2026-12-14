@@ -37,7 +37,7 @@
       ".lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.45);" +
       "border-radius:20px;overflow:hidden;margin-left:1rem;vertical-align:middle}" +
       ".lang-switch button{background:transparent;border:0;color:#fff;opacity:.8;" +
-      "font:600 0.8rem/1 'Open Sans',sans-serif;padding:.35rem .7rem;cursor:pointer;" +
+      "font:600 0.8rem/1 'Space Grotesk','Inter',sans-serif;padding:.35rem .7rem;cursor:pointer;" +
       "transition:opacity .15s,background .15s}" +
       ".lang-switch button:hover{opacity:1}" +
       ".lang-switch button.active{background:#85CED1;color:#0A1628;opacity:1}" +

@@ -28,9 +28,30 @@
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
   function mobileNavToogle() {
+    // Pin the close icon to the exact spot of the open icon. The template
+    // moved it to the top-right corner, on top of the EN/ES switch.
+    // Opening takes the whole nav out of the header row (it becomes the fixed
+    // overlay), so the EN/ES switch would also slide right under the icon:
+    // hold it where it was.
+    const opening = !document.body.classList.contains('mobile-nav-active');
+    const r = mobileNavToggleBtn.getBoundingClientRect();
+    const lang = document.querySelector('.header .lang-switch');
+    const langLeft = lang ? lang.getBoundingClientRect().left : 0;
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    if (opening) {
+      Object.assign(mobileNavToggleBtn.style, {
+        position: 'fixed', top: r.top + 'px', left: r.left + 'px', right: 'auto', margin: '0'
+      });
+      if (lang) {
+        const shift = lang.getBoundingClientRect().left - langLeft;
+        if (shift > 0) lang.style.marginRight = shift + 'px';
+      }
+    } else {
+      ['position', 'top', 'left', 'right', 'margin'].forEach(k => mobileNavToggleBtn.style.removeProperty(k));
+      if (lang) lang.style.removeProperty('margin-right');
+    }
   }
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
