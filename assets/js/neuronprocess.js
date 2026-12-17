@@ -13,24 +13,41 @@
                         message: document.getElementById('message').value,
                       };
                       
-                      const response = await fetch('https://27ievhsom5.execute-api.us-west-2.amazonaws.com/testing/contact', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(formData),
-                      });
-                      document.getElementById('contactForm').querySelector('.loading').classList.add('d-block');
-                      if (!response.ok) {
-                        throw new Error(`HTTP error! Status: ${response.status}`);
-                        console.log(response.status);
-                      }else{
-                        document.getElementById('contactForm').querySelector('.loading').classList.remove('d-block');
-                        document.getElementById('contactForm').querySelector('.sent-message').classList.add('d-block');
-                        //document.getElementById('contactForm').querySelector('.captchaResult').classList.remove('d-block');
-
+                      const form = document.getElementById('contactForm');
+                      const loading = form.querySelector('.loading');
+                      const sent = form.querySelector('.sent-message');
+                      const failed = form.querySelector('.error-message');
+                      loading.classList.add('d-block');
+                      sent.classList.remove('d-block');
+                      failed.classList.remove('d-block');
+                      try {
+                        const response = await fetch('https://27ievhsom5.execute-api.us-west-2.amazonaws.com/testing/contact', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(formData),
+                        });
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        sent.classList.add('d-block');
+                        form.reset();
+                        // Counted in GA4 as a lead, so the SEO dashboard can see
+                        // contact requests instead of only page views.
+                        if (typeof gtag === 'function') {
+                          gtag('event', 'generate_lead', { form: 'contact', page: location.pathname });
+                        }
+                      } catch (err) {
+                        // A failed send used to show nothing: the visitor thought it
+                        // went through and the lead was lost. Give them a way out.
+                        // i18n.js keeps <html lang> in step with the active language.
+                        const es = (document.documentElement.lang || '').startsWith('es');
+                        failed.innerText = es
+                          ? 'No pudimos enviar tu mensaje. Escríbenos a contact@neuronprocess.com.'
+                          : 'We could not send your message. Please write to contact@neuronprocess.com.';
+                        failed.classList.add('d-block');
+                        console.error(err);
+                      } finally {
+                        loading.classList.remove('d-block');
                       }
                       generateCaptcha();
-                      const data = await response.json();
-                      console.log(data);
                    } else {
                       document.getElementById('captchaResult').innerText = '❌ Incorrect CAPTCHA!';
                       document.getElementById('captchaResult').style.color = 'red';
