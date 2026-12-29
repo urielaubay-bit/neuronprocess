@@ -130,6 +130,7 @@
           <li><a href="#hero" class="active" data-i18n="nav_home">Home</a></li>
           <li><a href="#about" data-i18n="nav_about">About</a></li>
           <li><a href="#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="factory/" data-factory data-i18n="nav_factory">AI Factory</a></li>
           <!--li><a href="#portfolio">Portfolio</a></li-->
           <!--li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
@@ -457,6 +458,14 @@
       <div class="container">
 
         <div class="row gy-4">
+
+          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="50">
+            <div class="service-item position-relative">
+              <div class="icon"><i class="bi bi-gear-wide-connected icon"></i></div>
+              <h4><a href="factory/" class="stretched-link" data-factory data-i18n="svc_factory">Development Factory</a></h4>
+              <p data-i18n="svc_factory_d">Tell us what you need and AI agents build it, with people supervising. We migrate old systems to AI-native applications and simulate them before anyone depends on them.</p>
+            </div>
+          </div><!-- End Service Item -->
 
           <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item position-relative">
@@ -899,7 +908,13 @@
   <script src="assets/js/neuronprocess.js"></script>
 
   <!-- i18n (EN/ES) -->
-  <script src="assets/js/translations.js?v=20260921"></script>
+  <script src="assets/js/translations.js?v=20261229"></script>
+  <script>
+    // The factory section has its own page per language.
+    document.querySelectorAll('[data-factory]').forEach(function (a) {
+      a.addEventListener('click', function () { if (document.documentElement.lang === 'es') a.href = 'factory/es/'; else a.href = 'factory/'; });
+    });
+  </script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/neural-field.js?v=2027b" defer></script>
   <script src="assets/js/ops-dashboard.js?v=2027c" defer></script>
