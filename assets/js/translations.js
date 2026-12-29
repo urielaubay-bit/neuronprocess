@@ -9,6 +9,9 @@ window.translations = {
     "nav_home": "Home",
     "nav_about": "About",
     "nav_services": "Services",
+    "nav_factory": "AI Factory",
+    "svc_factory": "Development Factory",
+    "svc_factory_d": "Tell us what you need and AI agents build it, with people supervising. We migrate old systems to AI-native applications and simulate them before anyone depends on them.",
     "nav_team": "Team",
     "nav_contact": "Contact",
 
@@ -875,6 +878,9 @@ window.translations = {
     "nav_home": "Inicio",
     "nav_about": "Nosotros",
     "nav_services": "Servicios",
+    "nav_factory": "Fábrica IA",
+    "svc_factory": "Fábrica de desarrollo",
+    "svc_factory_d": "Dinos qué necesitas y los agentes de IA lo construyen, con personas que supervisan. Migramos sistemas viejos a aplicaciones AI-native y los simulamos antes de que alguien dependa de ellos.",
     "nav_team": "Equipo",
     "nav_contact": "Contacto",
 
