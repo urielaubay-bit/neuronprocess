@@ -38,10 +38,10 @@
                         // A failed send used to show nothing: the visitor thought it
                         // went through and the lead was lost. Give them a way out.
                         // i18n.js keeps <html lang> in step with the active language.
-                        const es = (document.documentElement.lang || '').startsWith('es');
-                        failed.innerText = es
-                          ? 'No pudimos enviar tu mensaje. Escríbenos a contact@neuronprocess.com.'
-                          : 'We could not send your message. Please write to contact@neuronprocess.com.';
+                        failed.innerText = {
+                          es: 'No pudimos enviar tu mensaje. Escríbenos a contact@neuronprocess.com.',
+                          ja: '送信できませんでした。contact@neuronprocess.com までご連絡ください。'
+                        }[document.documentElement.lang] || 'We could not send your message. Please write to contact@neuronprocess.com.';
                         failed.classList.add('d-block');
                         console.error(err);
                       } finally {
